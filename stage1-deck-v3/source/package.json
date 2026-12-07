@@ -1,0 +1,21 @@
+{
+  "name": "hangout-stage1-deck-v3",
+  "private": true,
+  "description": "Builds the HANGOUT M.Tech Stage 1 presentation (PPTX), its preview video, 4K stills and Figma frames from one spec, using the pitch-deck engine.",
+  "scripts": {
+    "clips": "node render_clips.js $PWD/out_clips cover coverloop",
+    "deck": "node deck.js out/hangout-stage1-v3.pptx out_clips 1",
+    "preview": "node player/render_preview.js out/scene.json out_clips $PWD/out/hangout-stage1-v3-preview.mp4 --fps 60 --workers 4 --scale 1",
+    "stills": "node player/render_preview.js out/scene.json out_clips out/stills --ends --scale 2",
+    "fit": "node fit.js $PWD/out/preview.html",
+    "figma": "node figma/prep.js out/scene.json figma/payload.json 1 && node figma/compose.js"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "lucide-static": "^1.88.0",
+    "opentype.js": "^1.3.4",
+    "playwright": "^1.63.0",
+    "qrcode": "^1.5.4",
+    "svgpath": "^2.7.0"
+  }
+}
