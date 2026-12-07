@@ -5,12 +5,12 @@ A 30-minute talk for Stage 1, Concept Testing, at IIT Hyderabad. It has 28 slide
 | File | What it is |
 | --- | --- |
 | `hangout-stage1.pptx` | The deck. It uses Morph and fade transitions and timed entrance animations, with motion clips that play on their own. The speaker notes hold the word-for-word script, the planned time and the transition line. |
-| `hangout-stage1-preview-1080p.mp4` | The whole deck playing through on its own, at 1080p. |
+| `hangout-stage1-preview-1080p.mp4` | The whole deck playing through on its own: 1920×1080, 60 fps, 4 min 22 s. |
 | `hangout-stage1.pdf` | The final state of every slide, rendered at 4K. |
 | `CHECKLIST.md` | The story in seven sentences, every number still to fill (with its slide), the coverage table of the Stage 1 items, and the final checks. |
 | `source/` | The code that builds all of the above from one spec. |
 
-The 4K60 preview video is not in the repository because it is too large for GitHub. It was sent in the chat.
+The 4K60 version of the preview (`hangout-stage1-preview-4k.mp4`, 3840×2160, 60 fps, 4 min 22 s, 91 MB) is kept out of git because of its size. It was sent in the chat, and `npm run preview` rebuilds it.
 
 ## Before the review
 
