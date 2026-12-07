@@ -1,0 +1,18 @@
+{
+  "name": "hangout-stage1-deck-v2",
+  "private": true,
+  "description": "Builds the HANGOUT M.Tech Stage 1 deck, v2 (PPTX), its preview video and PDF stills from one spec.",
+  "scripts": {
+    "clips": "node render_clips.js $PWD/out_clips cover2 sofa idle",
+    "deck": "node h2.js $PWD/out/hangout-stage1.pptx $PWD/out_clips",
+    "preview": "node player/render_preview.js out/scene.json out_clips $PWD/out/hangout-stage1-preview.mp4 --fps 60 --workers 4 --scale 1",
+    "stills": "node player/render_preview.js out/scene.json out_clips $PWD/out/stills --ends --scale 2"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "lucide-static": "^1.88.0",
+    "opentype.js": "^1.3.4",
+    "playwright": "^1.63.0",
+    "svgpath": "^2.7.0"
+  }
+}
