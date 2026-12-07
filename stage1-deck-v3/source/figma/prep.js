@@ -4,7 +4,7 @@ const sc = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const r1 = (v) => (Math.abs(v) >= 10 ? Math.round(v * 10) / 10 : Math.round(v * 1000) / 1000);
 const ICON_DIR = path.join(path.dirname(require.resolve('lucide-static/package.json')), 'icons');
 const FIRST = Number(process.argv[4] || 1);
-const NM = ['Cover', 'One evening', 'Roadmap', 'Origin', 'Cinema trend', 'Market context', 'India vs abroad', 'Venue weekdays', 'Problem statement', 'Opportunity', 'Research design', 'Customer findings', 'Venue findings'];
+const NM = ['Cover', 'One evening', 'Roadmap', 'Origin', 'Cinema trend', 'Market context', 'India vs abroad', 'Venue weekdays', 'Problem statement', 'Opportunity', 'Research design', 'Customer findings', 'Venue findings', 'Empathy maps', 'Problem tree', 'Personas', 'Journey today', 'Ideation', 'Solution concept', 'Segmentation', 'Positioning', 'Market size', 'Competition', 'Go-to-market', 'Value proposition'];
 const out = [];
 sc.slides.forEach((s, i) => {
   const icons = new Set();

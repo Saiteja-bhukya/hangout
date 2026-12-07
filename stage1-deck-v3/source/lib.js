@@ -79,7 +79,7 @@ function create(clipsDir) {
   L.title = (lines, o = {}) => {
     const sz = o.sz || 72, w = o.w || 1140;
     lines.forEach((ln) => { const lw = tw(ln, sz, 'disp', -0.025); if (lw > w - 8) L.warn.push(`slide ${L.SI}: title line too wide (${Math.round(lw)} > ${w}): ${ln}`); });
-    if (lines.length > 2) L.warn.push(`slide ${L.SI}: title has ${lines.length} lines`);
+    if (lines.length > (o.maxLines || 2)) L.warn.push(`slide ${L.SI}: title has ${lines.length} lines`);
     add({ k: 'text', name: 'title', x: o.x || 118, y: o.y || 210, w, h: o.h || Math.ceil(sz * 1.12 * (lines.length || 1)) + 12, t: o.runs || lines.join('\n'), f: 'disp', sz, ls: -0.025, lh: 1.08, c: C.ink });
     fx('title', 'rise', o.d !== undefined ? o.d : 80, 800, { dy: 40 });
   };

@@ -36,7 +36,7 @@ sc.slides.forEach((s, k) => {
   });
   // density: words per text element (skip titles, notes, long-form statements flagged by name)
   texts.forEach(([nm, t]) => {
-    if (nm === 'title' || /^(by|guides)$/.test(nm)) return;
+    if (nm === 'title' || /^(by|guides|stmt\d|hmwt)$/.test(nm)) return;
     t.split('\n').forEach((line) => { const w = line.trim().split(/\s+/).filter(Boolean).length; if (w > 12) problems.push(`slide ${i}: ${nm} has ${w} words: "${line.trim()}"`); });
   });
   // hard rules
