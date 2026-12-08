@@ -15,12 +15,12 @@ const C = {
 };
 const CYG = { lin: 45, stops: [[0, '22CBF2'], [1, '0090D4']] };
 const INKG = { lin: 90, stops: [[0, '1E2C3B'], [1, '0B1A2B']] };
-const N = 50;
+const N = 55;
 
 // NEW: section tracker (Part C, rule 5)
 const SECTIONS = [
   [1, 3, 'Opening'], [4, 10, 'Problem'], [11, 19, 'Design thinking'], [20, 24, 'Market'], [25, 27, 'Value proposition'],
-  [28, 31, 'Hypotheses'], [32, 40, 'Strategy'], [41, 43, 'Financials'], [44, 49, 'Proof of concept'], [50, 50, 'Closing'],
+  [28, 31, 'Hypotheses'], [32, 40, 'Strategy'], [41, 43, 'Financials'], [44, 54, 'Proof of concept'], [55, 55, 'Closing'],
 ];
 const sectionOf = (i) => (SECTIONS.find(([a, b]) => i >= a && i <= b) || [0, 0, ''])[2];
 

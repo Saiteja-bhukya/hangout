@@ -299,11 +299,11 @@ module.exports = (L) => {
   // 31 · TESTS IN PROGRESS
   L.slide({
     hold: 8600,
-    notes: notes(`But three hypotheses are still open, and they are being tested now. H5 and H9 are tested through a 10-question survey on rewards and outing habits, and H8 through venue sign-ups. All three meet in a live test at the secured Elan & nVision zone at IIT Hyderabad from 7 to 10 January, where people sign up by QR, play, complete missions, climb the leaderboard and visit a partner venue, and we measure sign-ups, missions completed and partner-venue visits. With the concept tested, the strategy section asks how the outside environment shapes it.`, 'validation experiments in progress'),
+    notes: notes(`But three hypotheses are still open, and they are being tested now. H5 and H9 are tested through a 10-question survey on rewards and outing habits, and H8 through venue sign-ups. All three then meet in the live test at the fest, detailed in the plan ahead. With the concept tested, the strategy section asks how the outside environment shapes it.`, 'validation experiments in progress'),
   });
   chrome();
   eyebrow('HYPOTHESES · TESTING NOW');
-  title(['The remaining hypotheses are being tested', 'now, with a live test in January.'], { w: 1680 });
+  title(['The remaining hypotheses are being tested', 'now, with a live test at the fest.'], { w: 1680 });
   {
     [['clipboard-list', 'solid', 'H5 AND H9', 'A 10-question survey', 'On rewards and outing habits', C.cyt], ['store', 'deep', 'H8', 'Venue sign-ups', 'Testing the network effect among venues', C.deep]].forEach(([ic, st, lb, h, d, col], i) => {
       const x = 120 + i * 860, y = 410, t0 = 300 + i * 450;
@@ -314,29 +314,20 @@ module.exports = (L) => {
       text(`td${i}`, d, x + 140, y + 108, 640, 36, { sz: 22, lh: 1.3 });
       rise([`tc${i}`], t0, 650, 24); [`tb${i}`, `tb${i}_i`].forEach((n) => fx(n, 'pop', t0 + 150, 450)); rise([`tl${i}`, `th${i}`, `td${i}`], t0 + 220, 600, 16);
     });
-    add({ k: 'rect', name: 'lv', x: 120, y: 608, w: 1680, h: 382, r: 28, fill: C.white, line: { c: C.cy, w: 2.5 }, sh: 'card' });
+    add({ k: 'rect', name: 'lv', x: 120, y: 608, w: 1680, h: 300, r: 28, fill: C.white, line: { c: C.cy, w: 2.5 }, sh: 'card' });
     rise(['lv'], 1400, 750, 30);
-    label('lvl', 'ALL THREE · LIVE TEST', 158, 636, 600, { c: C.cyt });
-    text('lvt', 'The secured Elan & nVision zone, IIT Hyderabad, 7–10 January', 156, 666, 1600, 48, { f: 'semi', sz: 32, c: C.ink, lh: 1.2 });
-    fx('lvl', 'fade', 1600, 400); fx('lvt', 'rise', 1650, 600, { dy: 16 });
-    const fl = [['qr-code', 'QR sign-up'], ['gamepad-2', 'Play'], ['target', 'Missions'], ['trophy', 'Leaderboard'], ['map-pin', 'Partner-venue visit']];
-    const fx0 = 300, gap = 330, cy = 796;
-    add({ k: 'rect', name: 'lvr', x: fx0, y: cy - 2, w: gap * 4, h: 4, r: 2, fill: C.cyl2 });
-    fx('lvr', 'wipe', 2000, 1500, { dir: 'left' });
-    fl.forEach(([ic, h], i) => {
-      const x = fx0 + i * gap, t0 = 2000 + i * 330;
-      badge(`fn${i}`, ic, x - 36, cy - 36, 72, i === 4 ? 'solid' : 'ring');
-      text(`fh${i}`, h, x - 140, cy + 46, 280, 34, { f: 'semi', sz: 22, c: C.ink, align: 'c', lh: 1.2 });
-      [`fn${i}`, `fn${i}_i`].forEach((n) => fx(n, 'pop', t0, 450)); fx(`fh${i}`, 'rise', t0 + 80, 550, { dy: 14 });
+    const HY = 758;
+    [['H5', C.cyl, C.cyt], ['H9', C.cyl, C.cyt], ['H8', 'E7F0F8', C.deep]].forEach(([t, bg, col], i) => {
+      const y = 650 + i * 80, t0 = 1700 + i * 160;
+      add({ k: 'line', name: `lc${i}`, x1: 300, y1: y + 28, x2: 556, y2: HY, c: col === C.deep ? C.deep : C.cy, w: 2.5 });
+      add({ k: 'rect', name: `lh${i}`, x: 176, y, w: 124, h: 56, r: 28, fill: bg, t, f: 'bold', sz: 24, c: col, align: 'c', va: 'm' });
+      fx(`lh${i}`, 'pop', t0, 400); fx(`lc${i}`, 'wipe', t0 + 200, 450, { dir: 'left' });
     });
-    label('msl', 'MEASURES', 158, 924, 200); fx('msl', 'fade', 3900, 400);
-    let mx = 320;
-    ['Sign-ups', 'Missions completed', 'Partner-venue visits'].forEach((t, i) => {
-      const w = Math.ceil(L.tw(t, 20, 'semi')) + 48;
-      add({ k: 'rect', name: `ms${i}`, x: mx, y: 918, w, h: 42, r: 21, fill: C.cyl, t, f: 'semi', sz: 20, c: C.cyt, align: 'c', va: 'm' });
-      fx(`ms${i}`, 'pop', 4000 + i * 180, 420);
-      mx += w + 14;
-    });
+    badge('lvb', 'flag', 556, HY - 44, 88, 'solid');
+    label('lvl', 'ALL THREE · LIVE TEST', 690, 690, 600, { c: C.cyt });
+    text('lvt', 'The live test at the fest', 688, 718, 1060, 70, { f: 'disp', sz: 54, c: C.ink, va: 'm', lh: 1.1, ls: -0.02 });
+    text('lvd', [{ t: 'Detailed in the plan ahead  ' }, { t: '→', c: C.cy, f: 'semi' }], 690, 792, 900, 40, { sz: 26, c: C.body, va: 'm', lh: 1.2 });
+    ['lvb', 'lvb_i'].forEach((n) => fx(n, 'pop', 2400, 450)); fx('lvl', 'fade', 2500, 400); fx('lvt', 'rise', 2550, 600, { dy: 16 }); fx('lvd', 'fade', 2750, 450);
   }
 
   // =====================================================================

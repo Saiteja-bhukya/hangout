@@ -10,7 +10,7 @@
     "fit": "node fit.js $PWD/out/preview.html",
     "figma": "node figma/prep.js out/scene.json figma/payload.json 1 && node figma/compose.js",
     "check": "node check.js out/scene.json ${BRIEF:-brief.md}",
-    "pdf": "python3 mkpdf.py out/stills out/hangout-stage1-v3.pdf \"HANGOUT: M.Tech Stage 1 presentation\" 1 50"
+    "pdf": "python3 mkpdf.py out/stills out/hangout-stage1-v3.pdf \"HANGOUT: M.Tech Stage 1 presentation\" 1 55"
   },
   "dependencies": {
     "jszip": "^3.10.2",

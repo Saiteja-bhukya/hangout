@@ -1,5 +1,6 @@
-// Batch 4 · slides 39–50: value capture, competencies, financials, proof of concept, IP, roadmap, closing.
+// Batch 4 · slides 39–55: value capture, competencies, financials, proof of concept, the plan ahead, closing.
 'use strict';
+const path = require('path');
 module.exports = (L) => {
   const { C, CYG, INKG, add, fx, text, badge, title, eyebrow, chrome, label, notes } = L;
   const rise = (names, d, dur = 700, dy = 24) => names.forEach((n) => fx(n, 'rise', d, dur, { dy }));
@@ -269,7 +270,7 @@ module.exports = (L) => {
   // 43 · SCENARIOS AND SOURCES OF FUNDS
   L.slide({
     hold: 8800,
-    notes: notes(`But the plan has to hold whether growth is slower or faster. From January to May 2027, the pessimistic case gives about 580 users and 106 bookings, the realistic case about 1,650 and 570, and the optimistic case about 4,050 and 1,990, and the three checkpoints on the slide tell us early which case we are in. Own funds launch the business, then the IITH incubator, seed grants and pitch competitions, and angels once retention data is in. Next, the proof of concept, starting with how the system is organised.`, 'scenario analysis, sources of funds'),
+    notes: notes(`But the plan has to hold whether growth is slower or faster. From January to May 2027, the pessimistic case gives about 580 users and 106 bookings, the realistic case about 1,650 and 570, and the optimistic case about 4,050 and 1,990, and the three checkpoints on the slide tell us early which case we are in. Own funds launch the business, followed by the IITH incubator, seed grants and strategic investors, which the plan ahead covers in detail. Next, the proof of concept, starting with how the system is organised.`, 'scenario analysis, sources of funds'),
   });
   chrome();
   eyebrow('FINANCIALS · FUNDING');
@@ -288,7 +289,7 @@ module.exports = (L) => {
       v.forEach((t, j) => { text(`sv${r}${j}`, t, SX(j), y, SW, 72, { f: j === 1 ? 'disp' : 'semi', sz: j === 1 ? 32 : 26, c: j === 1 ? C.ink : C.body, align: 'c', va: 'm', lh: 1.1 }); fx(`sv${r}${j}`, 'fade', 680 + r * 300 + j * 90, 400); });
     });
     label('ckl', 'CHECKPOINTS', 122, 700, 300, { c: C.cyt }); fx('ckl', 'fade', 1600, 400);
-    [['calendar-check', 'Fest sign-ups by 10 January'], ['hourglass', 'First 27 hours of a pack sold by end of February'], ['repeat', '10%+ monthly repeat bookings in March–April']].forEach(([ic, t], i) => {
+    [['calendar-check', 'Sign-ups by the end of the fest'], ['hourglass', 'First 27 hours of a pack sold by end of February'], ['repeat', '10%+ monthly repeat bookings in March–April']].forEach(([ic, t], i) => {
       const y = 740 + i * 82;
       badge(`ck${i}`, ic, 120, y + 6, 52, 'tint');
       maxLines(`ckt${i}`, t, 21, 'semi', 640, 1);
@@ -297,19 +298,16 @@ module.exports = (L) => {
     });
     // funding staircase (bottom step first)
     label('fsl', 'FUNDING STAIRCASE', 1022, 408, 400, { c: C.cyt }); fx('fsl', 'fade', 2300, 400);
-    const steps = [['piggy-bank', 'Own funds', 'About ₹1 lakh now, about ₹5 lakh in year one'], ['landmark', 'IITH incubator (iTIC)', 'Incubation and company registration'],
-      ['award', 'Seed grants and pitch competitions', 'Through an incubator, e.g. the Startup India Seed Fund Scheme'], ['trending-up', 'Angel investors', 'Once retention data is in']];
-    steps.forEach(([ic, h, d], i) => {
-      const x = 1020 + i * 80, y = 870 - i * 132, w = 780 - i * 80 + 0, id = `fs${i}`, now = i === 0;
+    const steps = [['piggy-bank', 'Own funds'], ['landmark', 'The IITH incubator (slide 51)'], ['award', 'Seed grants'], ['trending-up', 'Strategic investors (slide 52)']];
+    steps.forEach(([ic, h], i) => {
+      const x = 1020 + i * 80, y = 870 - i * 132, id = `fs${i}`, now = i === 0;
       add({ k: 'rect', name: id, x, y, w: 1800 - x, h: 120, r: 22, fill: now ? INKG : C.white, line: now ? null : { c: C.line, w: 1.5 }, sh: now ? 'card' : 'soft' });
       badge(id + 'b', ic, x + 22, y + 32, 56, now ? 'solid' : 'tint');
-      text(id + 'h', h, x + 96, y + 18, 1800 - x - 120, 34, { f: 'semi', sz: 22, c: now ? C.white : C.ink, va: 'm', lh: 1.15 });
-      maxLines(id + 'd', d, 18, 'body', 1800 - x - 124, 2);
-      text(id + 'd', d, x + 96, y + 54, 1800 - x - 120, 56, { sz: 18, c: now ? C.faint : C.body, lh: 1.3 });
-      rise([id], 2400 + i * 330, 650, 22); [id + 'b', id + 'b_i'].forEach((n) => fx(n, 'pop', 2520 + i * 330, 400)); fx(id + 'h', 'fade', 2560 + i * 330, 400); fx(id + 'd', 'fade', 2620 + i * 330, 400);
-      void w;
+      maxLines(id + 'h', h, 24, 'semi', 1800 - x - 130, 1);
+      text(id + 'h', h, x + 96, y, 1800 - x - 120, 120, { f: 'semi', sz: 24, c: now ? C.white : C.ink, va: 'm', lh: 1.15 });
+      rise([id], 2400 + i * 330, 650, 22); [id + 'b', id + 'b_i'].forEach((n) => fx(n, 'pop', 2520 + i * 330, 400)); fx(id + 'h', 'fade', 2560 + i * 330, 400);
     });
-    pill('fsn', 'NOW', 1800 - 96, 870 + 18, 72, 28, 'solid'); fx('fsn', 'pop', 2700, 400);
+    pill('fsn', 'NOW', 1800 - 96, 870 + 46, 72, 28, 'solid'); fx('fsn', 'pop', 2700, 400);
   }
 
   // =====================================================================
@@ -353,27 +351,36 @@ module.exports = (L) => {
   }
 
   // =====================================================================
-  // 45 · CUSTOMER APP PROOF OF CONCEPT (reference phone-mockup slide)
+  // 45 · CUSTOMER APP PROOF OF CONCEPT (reference phone-mockup slide, with the user's own wireframes)
   L.slide({
     hold: 8000,
-    notes: notes(`And the customer side of that system can already be tried. Forty customer wireframes are done, with the full set due by 10 December, covering discovery with live crowd levels, planning and deciding with friends, and booking below the walk-in price with Adrenals for the ride and food. The QR code opens the clickable prototype, so you can scan it now and follow one outing from search to booking while I speak. Next, the console that venues use.`, 'proof of concept (customer)'),
+    notes: notes(`And the customer side of that system can already be tried. Ninety-seven customer wireframe screens are done and linked as a clickable prototype, covering discovery with live crowd levels, planning and voting with friends, and booking below the walk-in price with Adrenals for the ride and food. The QR code opens the prototype, so you can scan it now and follow one outing from search to booking while I speak. Next, the console that venues use.`, 'proof of concept (customer)'),
   });
   chrome();
   eyebrow('PROOF OF CONCEPT · CUSTOMER APP');
   title(['The customer app can be tried', 'today: scan to watch the demo.']);
   {
-    const ph = L.phone(1416, 190, {}, { k: 0.92 });
-    L.phoneIn(ph, 200, 60);
-    add({ k: 'text', name: 'big', x: 116, y: 436, w: 860, h: 150, t: [{ t: '40', sz: 150 }, { t: ' screens', sz: 54, f: 'semi', c: C.body }], f: 'disp', sz: 150, ls: -0.03, c: C.ink, va: 'b' });
+    const SCR = (p) => path.join(__dirname, 'screens', `wf-${p}.png`);
+    const k = 0.58, PW = 414 * k, PH = 868 * k;
+    [[19, 'Find and check live', 'Live crowd level before leaving', 'Wireframe: a venue page with photos, how busy it is now, and activities'],
+     [29, 'Plan and decide together', 'Vote on the plan, split the cost', 'Wireframe: friends vote between three venue options and chat'],
+     [38, 'Book and earn', 'Below walk-in, earn Adrenals', 'Wireframe: step 1 of booking, choosing the activity, date, time and group']].forEach(([p, h, d, alt], i) => {
+      const x = 946 + i * 300, y = 392, t0 = 300 + i * 260;
+      const ph = L.phone(x, y, { src: SCR(p), alt }, { k, p: i === 1 ? '!!ph' : `ph45_${i}` });
+      L.phoneIn(ph, t0, 60);
+      text(`pc${i}h`, h, x + PW / 2 - 148, y + PH + 16, 296, 32, { f: 'semi', sz: 22, c: C.ink, align: 'c', va: 'm', lh: 1.15 });
+      maxLines(`pc${i}d`, d, 18, 'body', 288, 1);
+      text(`pc${i}d`, d, x + PW / 2 - 148, y + PH + 50, 296, 48, { sz: 18, c: C.body, align: 'c', lh: 1.3 });
+      fx(`pc${i}h`, 'fade', t0 + 700, 400); fx(`pc${i}d`, 'fade', t0 + 760, 400);
+    });
+    add({ k: 'text', name: 'big', x: 116, y: 436, w: 800, h: 150, t: [{ t: '97', sz: 150 }, { t: ' screens', sz: 54, f: 'semi', c: C.body }], f: 'disp', sz: 150, ls: -0.03, c: C.ink, va: 'b' });
     fx('big', 'scale', 300, 800, { from: 0.92 });
-    text('bigc', 'customer wireframes done; the full set by 10 December', 124, 596, 840, 36, { sz: 23 });
+    text('bigc', 'customer wireframes, linked as a clickable prototype', 124, 596, 780, 36, { sz: 23 });
     fx('bigc', 'fade', 600, 500);
-    featRow('f0', 'compass', 'Find and check live', 'Every venue nearby, with the crowd level before leaving', 120, 676, 820, 1000);
-    featRow('f1', 'users', 'Plan and decide together', 'Invite friends, vote on the plan and split the cost', 120, 780, 820, 1300);
-    featRow('f2', 'flask-round', 'Book and earn', 'Below the walk-in price, with Adrenals for the ride and food', 120, 884, 820, 1600);
-    L.qr('demo', { size: 'large', x: 990, y: 480, d: 2100 });
-    text('qrh', 'Opens the clickable prototype', 970, 846, 360, 28, { sz: 17, c: C.mute, align: 'c', va: 'm', lh: 1.1 });
-    fx('qrh', 'fade', 2300, 400);
+    L.qr('demo', { size: 'large', s: 300, x: 120, y: 650, d: 1800 });
+    label('qrl', 'TRY IT NOW', 462, 740, 300, { c: C.cyt });
+    text('qrh', 'Scan to open the clickable prototype', 460, 772, 420, 84, { f: 'semi', sz: 28, c: C.ink, lh: 1.25 });
+    fx('qrl', 'fade', 2000, 400); fx('qrh', 'fade', 2060, 400);
   }
 
   // =====================================================================
@@ -406,7 +413,7 @@ module.exports = (L) => {
   // 47 · FIRST VENUES (supply-side validation)
   L.slide({
     hold: 8200,
-    notes: notes(`And the supply side is already forming. Four venues have agreed to join: Bounsee in Sangareddy, the Hotel The Palace arcade zone in Rudraram, and 4M Game Zone in Patancheru and in Sangareddy, with two box-cricket venues in the pipeline and a target of 10 or more by May. The QR code opens the profiles of every venue we interviewed, using public or owner-approved data only. Next, how the game look will be protected before it is shown.`, 'supply-side validation'),
+    notes: notes(`And the supply side is already forming. Four venues have agreed to join: Bounsee in Sangareddy, the Hotel The Palace arcade zone in Rudraram, and 4M Game Zone in Patancheru and in Sangareddy, with two box-cricket venues in the pipeline and a target of 10 or more by May. The QR code opens the profiles of every venue we interviewed, using public or owner-approved data only. Next, how the product will be built from here.`, 'supply-side validation'),
   });
   chrome();
   eyebrow('PROOF OF CONCEPT · FIRST VENUES');
@@ -450,84 +457,326 @@ module.exports = (L) => {
   }
 
   // =====================================================================
-  // 48 · IP STRATEGY
+  // 48 · BUILD PATH (plan ahead: technical plan, product roadmap)
   L.slide({
-    hold: 8600,
-    notes: notes(`But before the game look is shown publicly, it will be protected. Trade secrets cover the logic now, starting with a disclosure to the IITH IP cell; then come the logo trademark by 24 December, registered designs for the screens by 29 January and 5 March, copyright for the game art and app code, and, if the IP cell agrees, an optional provisional patent on sensorless crowd and wait estimation by 12 February. Since the NEC ruling, app screens can be registered as designs in India. Next, the road ahead for Stage 2.`, 'IP strategy'),
+    hold: 7200,
+    notes: notes(`And with the research and information architecture complete, the focus moves to building the product. Wireframes are complete by 10 December, customer app first and then the venue console; a simple, production-ready app for the fest follows by the end of December, and the full app with levels, missions and XP by March. Every screen, the logo and the code are protected as they are built.`, 'technical plan, product roadmap'),
   });
   chrome();
-  eyebrow('WAY AHEAD · IP PLAN');
-  title(['The game look will be protected', 'before it is shown.']);
+  eyebrow('PLAN AHEAD · BUILD PATH');
+  title(['With the research and IA complete, the', 'focus now moves to building the product.'], { w: 1680 });
   {
-    const cols = [['NOW', [['lock', 'Trade secrets', 'Kept confidential from day one'], ['file-text', 'Disclosure to the\nIITH IP cell', 'The first step']]],
-      ['BY 24 DECEMBER', [['badge-check', 'Logo trademark', 'Classes 9, 41 and 42']]],
-      ['BY 29 JANUARY', [['layout-grid', 'Registered designs,\nbatch 1', '8 screens']]],
-      ['FEBRUARY', [['lightbulb', 'Provisional patent,\noptional', 'Sensorless crowd and wait estimation, by 12 February'], ['palette', 'Copyright', 'Game art']]],
-      ['MARCH', [['layout-grid', 'Registered designs,\nbatch 2', 'About 6 screens, by 5 March'], ['code', 'Copyright', 'App code']]]];
-    const CX = (i) => 120 + i * 340, CWd = 320, TY = 440;
-    add({ k: 'line', name: 'tl', x1: 140, y1: TY, x2: 1780, y2: TY, c: C.cyl2, w: 4 }); fx('tl', 'wipe', 250, 1200, { dir: 'left' });
-    cols.forEach(([lb, items], i) => {
-      const x = CX(i), t0 = 400 + i * 380;
-      add({ k: 'oval', name: `tn${i}`, x: x + 8, y: TY - 12, w: 24, h: 24, fill: i === 0 ? CYG : C.white, line: i === 0 ? null : { c: C.cy, w: 3 }, sh: i === 0 ? 'glow' : undefined });
-      label(`tlb${i}`, lb, x + 2, TY + 24, CWd, { c: i === 0 ? C.cyt : C.ink });
-      fx(`tn${i}`, 'pop', t0, 400); fx(`tlb${i}`, 'fade', t0 + 60, 400);
-      items.forEach(([ic, h, d], j) => {
-        const y = 506 + j * 216, id = `ti${i}${j}`;
-        add({ k: 'rect', name: id, x, y, w: CWd, h: 200, r: 22, fill: i === 0 ? C.cyl : C.surf });
-        add({ k: 'icon', name: id + 'i', x: x + 22, y: y + 24, s: 28, icon: ic, c: C.cyd, sw: 2.2 });
-        maxLines(id + 'h', h, 23, 'semi', 276, 2);
-        text(id + 'h', h, x + 22, y + 66, 284, 62, { f: 'semi', sz: 23, c: C.ink, lh: 1.25 });
-        maxLines(id + 'd', d, 19, 'body', 276, 2);
-        text(id + 'd', d, x + 22, y + 134, 284, 56, { sz: 19, lh: 1.3 });
-        rise([id], t0 + 120 + j * 160, 600, 18); fx(id + 'i', 'pop', t0 + 220 + j * 160, 400); fx(id + 'h', 'fade', t0 + 240 + j * 160, 400); fx(id + 'd', 'fade', t0 + 300 + j * 160, 400);
-      });
+    const st = [['DONE', 'search-check', 'Market research and IA', 'Covers customer and venue needs'],
+      ['BY 10 DECEMBER', 'layout-grid', 'Wireframes complete', 'Customer app first,\nthen the venue console'],
+      ['BY END OF DECEMBER', 'rocket', 'An app for the fest', 'Simple and production-ready'],
+      ['BY MARCH', 'smartphone', 'The full app', 'Levels, missions and XP']];
+    const X = (i) => 120 + i * 425, W = 405, TY = 450;
+    add({ k: 'rect', name: 'bp_b', x: 140, y: TY - 2, w: 1640, h: 4, r: 2, fill: C.cyl2 }); fx('bp_b', 'fade', 200, 400);
+    add({ k: 'rect', name: 'bp_p', x: 140, y: TY - 2, w: X(1) - 120, h: 4, r: 2, fill: C.cy }); fx('bp_p', 'wipe', 400, 900, { dir: 'left' });
+    st.forEach(([lb, ic, h, d], i) => {
+      const x = X(i), t0 = 400 + i * 420, done = i === 0, next = i === 1;
+      add({ k: 'oval', name: `bn${i}`, x: x + 8, y: TY - 12, w: 24, h: 24, fill: done || next ? CYG : C.white, line: done || next ? null : { c: C.cy, w: 3 }, sh: done ? 'glow' : undefined });
+      label(`bl${i}`, lb, x + 2, TY + 24, W, { c: done || next ? C.cyt : C.ink });
+      add({ k: 'rect', name: `bc${i}`, x, y: 520, w: W, h: 262, r: 26, fill: done ? INKG : (next ? C.cyl : C.surf), sh: done ? 'card' : undefined });
+      badge(`bb${i}`, done ? 'check' : ic, x + 28, 552, 64, done || next ? 'solid' : 'tint');
+      text(`bk${i}`, String(i + 1).padStart(2, '0'), x + W - 96, 560, 68, 48, { f: 'bold', sz: 20, ls: 0.12, c: done ? C.sky : C.cyt, align: 'r', va: 'm' });
+      maxLines(`bh${i}`, h, 30, 'semi', W - 60, 1);
+      text(`bh${i}`, h, x + 28, 640, W - 56, 44, { f: 'semi', sz: 30, c: done ? C.white : C.ink, va: 'm', lh: 1.15 });
+      maxLines(`bd${i}`, d, 21, 'body', W - 60, 2);
+      text(`bd${i}`, d, x + 28, 692, W - 56, 62, { sz: 21, c: done ? C.faint : C.body, lh: 1.35 });
+      fx(`bn${i}`, 'pop', t0, 400); fx(`bl${i}`, 'fade', t0 + 60, 400);
+      rise([`bc${i}`], t0 + 100, 650, 22); [`bb${i}`, `bb${i}_i`].forEach((n) => fx(n, 'pop', t0 + 220, 400));
+      fx(`bk${i}`, 'fade', t0 + 240, 400); fx(`bh${i}`, 'fade', t0 + 260, 400); fx(`bd${i}`, 'fade', t0 + 320, 400);
     });
-    add({ k: 'rect', name: 'nec', x: 120 + 340, y: 722, w: 2 * 340 - 20, h: 200, r: 22, fill: C.white, line: { c: C.line, w: 1.5 }, sh: 'soft' });
-    add({ k: 'icon', name: 'neci', x: 482, y: 748, s: 28, icon: 'scale', c: C.cyd, sw: 2.2 });
-    text('nect', [{ t: 'NEC ruling · Calcutta High Court · 9 March 2026\n', f: 'bold', sz: 16, ls: 0.1, c: C.mute }, { t: 'App screens are registrable as designs in India', f: 'semi', sz: 24, c: C.ink }], 482, 796, 610, 100, { lh: 1.45 });
-    rise(['nec'], 2500, 600, 18); fx('neci', 'pop', 2650, 400); fx('nect', 'fade', 2700, 450);
+    add({ k: 'rect', name: 'bpf', x: 120, y: 824, w: 1680, h: 108, r: 24, fill: C.white, line: { c: C.cy, w: 2 }, sh: 'soft' });
+    badge('bpfb', 'shield-check', 154, 848, 60, 'tint');
+    text('bpft', 'Every screen, the logo and the code are protected as they are built (next slide).', 238, 824, 1520, 108, { f: 'semi', sz: 26, c: C.ink, va: 'm', lh: 1.25 });
+    rise(['bpf'], 2300, 650, 18); ['bpfb', 'bpfb_i'].forEach((n) => fx(n, 'pop', 2450, 400)); fx('bpft', 'fade', 2500, 450);
   }
 
   // =====================================================================
-  // 49 · ROADMAP (Stage 2 bridge)
+  // 49 · IP STRATEGY (five kinds of IP, one table)
   L.slide({
-    hold: 8400,
-    notes: notes(`Therefore Stage 2 is already planned. It starts in January with the live test at the Elan & nVision zone, including a team competition on 7 January with the simple app live, followed by the Ride + Play pitch in late January or early February. The full app with levels, missions and XP and the documentary on India's arcade culture follow in March, the design case study in April, and in May the venue target and incorporation through the IITH incubator. To close, here is what Stage 1 has shown.`, 'future plan, Stage 2 bridge'),
+    hold: 7600,
+    notes: notes(`Therefore protection follows the build. The logo and name will be filed as a trademark by 24 December, and the screens as registered designs on 29 January and 5 March; copyright covers the code, art, documentary and case study as each is finished, an optional patent covers crowd estimation, and trade secrets cover pricing and venue data now. Next, where the product is first tested.`, 'IP strategy'),
   });
   chrome();
-  eyebrow('WAY AHEAD · ROADMAP');
-  title(['Stage 2 starts with a live test', 'in January.']);
+  eyebrow('PLAN AHEAD · IP');
+  title(['HANGOUT protects its brand, its screens, its', 'code and its know-how with five kinds of IP.'], { w: 1680 });
   {
-    const cols = [['JANUARY', [['flag', 'Live test at the\nElan & nVision zone', 'Team competition on 7 January; simple app live']]],
-      ['FEBRUARY', [['car', 'Ride + Play pitch', 'Late January or early February']]],
-      ['MARCH', [['smartphone', 'Full app', 'Levels, missions and XP'], ['clapperboard', 'Documentary', 'On India’s arcade culture, released end of March']]],
-      ['APRIL', [['book-open', 'Design case study', 'How the app was designed']]],
-      ['MAY', [['store', 'Venue target reached', 'More venues live on HANGOUT'], ['building-2', 'Incorporation', 'Through the IITH incubator']]]];
-    const CX = (i) => 120 + i * 340, CWd = 320, TY = 440;
-    add({ k: 'line', name: 'rl', x1: 140, y1: TY, x2: 1780, y2: TY, c: C.cyl2, w: 4 }); fx('rl', 'wipe', 250, 1200, { dir: 'left' });
-    cols.forEach(([lb, items], i) => {
-      const x = CX(i), t0 = 400 + i * 380;
-      add({ k: 'oval', name: `rn${i}`, x: x + 8, y: TY - 12, w: 24, h: 24, fill: i === 0 ? CYG : C.white, line: i === 0 ? null : { c: C.cy, w: 3 }, sh: i === 0 ? 'glow' : undefined });
-      label(`rlb${i}`, lb, x + 2, TY + 24, CWd, { c: i === 0 ? C.cyt : C.ink });
-      fx(`rn${i}`, 'pop', t0, 400); fx(`rlb${i}`, 'fade', t0 + 60, 400);
-      items.forEach(([ic, h, d], j) => {
-        const y = 506 + j * 216, id = `ri${i}${j}`, first = i === 0;
-        add({ k: 'rect', name: id, x, y, w: CWd, h: 200, r: 22, fill: first ? INKG : C.surf, sh: first ? 'card' : undefined });
-        add({ k: 'icon', name: id + 'i', x: x + 22, y: y + 24, s: 28, icon: ic, c: first ? C.sky : C.cyd, sw: 2.2 });
-        maxLines(id + 'h', h, 23, 'semi', 276, 2);
-        text(id + 'h', h, x + 22, y + 66, 284, 62, { f: 'semi', sz: 23, c: first ? C.white : C.ink, lh: 1.25 });
-        maxLines(id + 'd', d, 19, 'body', 276, 2);
-        text(id + 'd', d, x + 22, y + 134, 284, 56, { sz: 19, c: first ? C.faint : C.body, lh: 1.3 });
-        rise([id], t0 + 120 + j * 160, 600, 18); fx(id + 'i', 'pop', t0 + 220 + j * 160, 400); fx(id + 'h', 'fade', t0 + 240 + j * 160, 400); fx(id + 'd', 'fade', t0 + 300 + j * 160, 400);
-      });
+    const COLS = [[120, 420, 'WHAT WE PROTECT'], [580, 560, 'TYPE OF IP'], [1180, 280, 'WHEN'], [1500, 300, 'STATUS']];
+    COLS.forEach(([x, w, t], j) => { label(`ih${j}`, t, x + 2, 404, w, { c: C.cyt }); fx(`ih${j}`, 'fade', 250 + j * 80, 400); });
+    const R = [
+      ['Logo and name', 'Trademark · classes 9, 41 and 42', 'Word mark after search; “Adrenals” after the naming test', 'By 24 December', '', 'To file', 'grey'],
+      ['Game-look app screens', 'Registered designs', 'Batch 1: 8 screens · Batch 2: about 6', '29 January and 5 March', '', 'To file before they are shown', 'grey'],
+      ['App code, icons and art, documentary and case study', 'Copyright', '', 'February–April', '', 'As each is finished', 'grey'],
+      ['Sensorless crowd and wait-time estimation', 'Provisional patent (optional)', '', '12 February', 'If the IITH IP cell agrees', 'Under review', 'ring'],
+      ['Pricing rules, crowd model and venue data', 'Trade secrets', '', 'Now', '', 'In place', 'solid']];
+    const RY = (r) => 440 + r * 92, RH = 92;
+    const cell = (name, main, sub, x, y, w, d, mf = 'semi') => {
+      maxLines(name, main, 22, mf, w - 12, 2);
+      if (sub) maxLines(name + 's', sub, 17, 'body', w - 12, 1);
+      text(name, sub ? [{ t: main + '\n', f: mf, sz: 22, c: C.ink }, { t: sub, sz: 17, c: C.mute }] : main, x, y, w, RH, { f: mf, sz: 22, c: C.ink, va: 'm', lh: 1.3 });
+      fx(name, 'fade', d, 400);
+    };
+    R.forEach(([what, ty, tys, wh, whs, stt, sts], r) => {
+      const y = RY(r), d0 = 700 + r * 280;
+      add({ k: 'line', name: `il${r}`, x1: 120, y1: y, x2: 1800, y2: y, c: r ? C.line : C.grey2, w: r ? 1.5 : 2 }); fx(`il${r}`, 'wipe', d0 - 120, 400, { dir: 'left' });
+      cell(`iw${r}`, what, '', 120, y, 420, d0);
+      cell(`it${r}`, ty, tys, 580, y, 560, d0 + 80, 'body');
+      cell(`iy${r}`, wh, whs, 1180, y, 280, d0 + 140, 'body');
+      const S = { grey: { fill: C.grey, line: null }, ring: { fill: C.white, line: { c: C.cy, w: 2.5 } }, solid: { fill: CYG, line: null } }[sts];
+      add({ k: 'oval', name: `id${r}`, x: 1502, y: y + RH / 2 - 8, w: 16, h: 16, fill: S.fill, line: S.line });
+      maxLines(`is${r}`, stt, 20, 'semi', 262, 2);
+      text(`is${r}`, stt, 1532, y, 268, RH, { f: 'semi', sz: 20, c: sts === 'solid' ? C.cyt : C.body, va: 'm', lh: 1.25 });
+      fx(`id${r}`, 'pop', d0 + 200, 350); fx(`is${r}`, 'fade', d0 + 220, 400);
+    });
+    add({ k: 'line', name: 'il5', x1: 120, y1: RY(5), x2: 1800, y2: RY(5), c: C.line, w: 1.5 }); fx('il5', 'wipe', 2100, 400, { dir: 'left' });
+    badge('if0', 'route', 120, 928, 44, 'tint');
+    text('ift0', 'Route: IITH IP cell disclosure, then an exclusive licence to the startup', 178, 920, 780, 60, { f: 'semi', sz: 20, c: C.ink, va: 'm', lh: 1.25 });
+    badge('if1', 'scale', 980, 928, 44, 'tint');
+    text('ift1', [{ t: 'App screens are registrable as designs since the NEC ruling\n', f: 'semi', sz: 20, c: C.ink }, { t: 'Calcutta High Court, 9 March 2026', sz: 17, c: C.mute }], 1038, 920, 760, 60, { va: 'm', lh: 1.3 });
+    ['if0', 'if0_i', 'if1', 'if1_i'].forEach((n, i) => fx(n, 'pop', 2300 + Math.floor(i / 2) * 200, 400)); fx('ift0', 'fade', 2360, 400); fx('ift1', 'fade', 2560, 400);
+  }
+
+  // =====================================================================
+  // 50 · FIRST LIVE TEST (validation experiment, launch plan)
+  L.slide({
+    hold: 7600,
+    notes: notes(`And the first live test is secured. The HANGOUT zone at Elan & nVision runs from 7 to 10 January 2027 on a revenue-share basis, with the games confirmed by 13 December. People sign up by QR, play, complete missions and get a partner-venue offer, which tests H5, H8 and H9 through sign-ups, missions and visits. Next, how the startup will be registered.`, 'validation experiment, launch plan'),
+  });
+  chrome();
+  eyebrow('PLAN AHEAD · LIVE TEST');
+  title(['The first live test is secured at', 'Elan & nVision on a revenue-share basis.'], { w: 1680 });
+  {
+    add({ k: 'rect', name: 'ev', x: 120, y: 410, w: 1100, h: 176, r: 26, fill: INKG, sh: 'card' }); rise(['ev'], 300, 650, 22);
+    badge('evb', 'flag', 152, 462, 72, 'solid'); ['evb', 'evb_i'].forEach((n) => fx(n, 'pop', 450, 400));
+    label('evl', 'VENUE · SECURED', 252, 438, 600, { c: C.sky });
+    text('evh', 'The HANGOUT zone at Elan & nVision, IIT Hyderabad', 250, 468, 940, 46, { f: 'semi', sz: 30, c: C.white, va: 'm', lh: 1.15 });
+    text('evd', '7–10 January 2027 · with the fest team, on a revenue-share basis', 250, 520, 940, 40, { sz: 22, c: C.faint, va: 'm', lh: 1.2 });
+    rise(['evl', 'evh', 'evd'], 520, 600, 14);
+    add({ k: 'rect', name: 'eg', x: 1244, y: 410, w: 556, h: 176, r: 26, fill: C.surf }); rise(['eg'], 650, 650, 22);
+    badge('egb', 'list-checks', 1274, 440, 56, 'tint'); ['egb', 'egb_i'].forEach((n) => fx(n, 'pop', 800, 400));
+    label('egl', 'GAMES', 1350, 454, 300, { c: C.cyt });
+    maxLines('egt', 'Final list confirmed with the fest\nteam by 13 December', 23, 'semi', 476, 2);
+    text('egt', 'Final list confirmed with the fest\nteam by 13 December', 1276, 508, 500, 64, { f: 'semi', sz: 23, c: C.ink, lh: 1.25 });
+    fx('egl', 'fade', 850, 400); fx('egt', 'fade', 900, 400);
+    // what runs there
+    add({ k: 'rect', name: 'efp', x: 120, y: 612, w: 1680, h: 214, r: 26, fill: C.white, line: { c: C.cy, w: 2 }, sh: 'soft' }); rise(['efp'], 1100, 650, 22);
+    label('efl', 'WHAT RUNS THERE · THE SIMPLE APP, LIVE', 158, 636, 900, { c: C.cyt }); fx('efl', 'fade', 1250, 400);
+    const tcw = Math.ceil(L.tw('TEAM COMPETITION ON 7 JANUARY', 15, 'bold', 0.1)) + 40;
+    pill('etc', 'TEAM COMPETITION ON 7 JANUARY', 1800 - 34 - tcw, 632, tcw, 34, 'solid'); fx('etc', 'pop', 2900, 400);
+    const fl = [['qr-code', 'QR sign-up'], ['gamepad-2', 'Play'], ['target', 'Missions'], ['trophy', 'Live leaderboard'], ['map-pin', 'Partner-venue offer']];
+    const fx0 = 330, gap = 315, cy = 724;
+    add({ k: 'rect', name: 'efr', x: fx0, y: cy - 2, w: gap * 4, h: 4, r: 2, fill: C.cyl2 }); fx('efr', 'wipe', 1350, 1300, { dir: 'left' });
+    fl.forEach(([ic, h], i) => {
+      const x = fx0 + i * gap, t0 = 1400 + i * 300;
+      badge(`ef${i}`, ic, x - 32, cy - 32, 64, i === 4 ? 'solid' : 'ring');
+      text(`efh${i}`, h, x - 150, cy + 44, 300, 34, { f: 'semi', sz: 21, c: C.ink, align: 'c', va: 'm', lh: 1.2 });
+      [`ef${i}`, `ef${i}_i`].forEach((n) => fx(n, 'pop', t0, 420)); fx(`efh${i}`, 'rise', t0 + 80, 500, { dy: 12 });
+    });
+    // what it tests, and how
+    add({ k: 'rect', name: 'et', x: 120, y: 852, w: 820, h: 138, r: 26, fill: C.surf }); rise(['et'], 3000, 600, 18);
+    label('etl', 'WHAT IT TESTS', 152, 874, 400, { c: C.cyt }); fx('etl', 'fade', 3100, 400);
+    ['H5', 'H8', 'H9'].forEach((t, i) => {
+      add({ k: 'rect', name: `eh${i}`, x: 150 + i * 112, y: 916, w: 96, h: 52, r: 26, fill: i === 1 ? C.deep : CYG, t, f: 'bold', sz: 22, c: C.white, align: 'c', va: 'm' });
+      fx(`eh${i}`, 'pop', 3200 + i * 140, 400);
+    });
+    text('ehd', 'The three hypotheses still open', 498, 916, 420, 52, { sz: 21, c: C.body, va: 'm', lh: 1.2 }); fx('ehd', 'fade', 3650, 400);
+    add({ k: 'rect', name: 'em', x: 980, y: 852, w: 820, h: 138, r: 26, fill: C.surf }); rise(['em'], 3200, 600, 18);
+    label('eml', 'MEASURES', 1012, 874, 400, { c: C.cyt }); fx('eml', 'fade', 3300, 400);
+    let mx = 1010;
+    ['Sign-ups', 'Missions completed', 'Partner-venue visits'].forEach((t, i) => {
+      const w = Math.ceil(L.tw(t, 20, 'semi')) + 44;
+      add({ k: 'rect', name: `ems${i}`, x: mx, y: 918, w, h: 48, r: 24, fill: C.white, line: { c: C.cy, w: 1.5 }, t, f: 'semi', sz: 20, c: C.cyt, align: 'c', va: 'm' });
+      fx(`ems${i}`, 'pop', 3400 + i * 160, 400);
+      mx += w + 14;
     });
   }
 
   // =====================================================================
-  // 50 · CLOSING (reference closing with the city map)
+  // 51 · STARTUP REGISTRATION (legal and institutional plan)
+  L.slide({
+    hold: 7600,
+    notes: notes(`And to own its IP, the startup must be registered during the M.Tech. IIT Hyderabad's 2022 policy allows enrolled students to register only through an IITH incubator; registered now, IITH licenses the IP to the startup for equity, but after graduation it stays with IITH. The disclosure and NOC come this week, the iTIC application in December and incorporation in January. Next, the first strategic partner.`, 'startup registration, legal and institutional plan'),
+  });
+  chrome();
+  eyebrow('PLAN AHEAD · REGISTRATION');
+  title(['The startup will be registered through', 'IIT Hyderabad’s incubator during the M.Tech,', 'so it can license its own IP.'], { w: 1680, sz: 62, maxLines: 3 });
+  {
+    add({ k: 'rect', name: 'rp', x: 120, y: 466, w: 960, h: 300, r: 26, fill: C.surf }); rise(['rp'], 300, 650, 22);
+    label('rpl', 'WHAT IITH’S INNOVATION AND STARTUP POLICY (2022) REQUIRES', 152, 488, 900, { c: C.cyt }); fx('rpl', 'fade', 400, 400);
+    [['graduation-cap', 'Enrolled students register only through an IITH incubator'], ['file-check', 'Academic Section NOC, approved by the guide for PG students, before onboarding'],
+      ['book-open-text', 'Coursework complete, and the research topic in line with the startup'], ['cpu', 'The startup must be technology-centred']].forEach(([ic, t], i) => {
+      const c = i % 2, r = Math.floor(i / 2), x = 152 + c * 460, y = 534 + r * 112, id = `rq${i}`;
+      badge(id, ic, x, y + 2, 48, 'tint');
+      maxLines(id + 't', t, 20, 'semi', 360, 3);
+      text(id + 't', t, x + 64, y, 368, 96, { f: 'semi', sz: 20, c: C.ink, lh: 1.3 });
+      [id, id + '_i'].forEach((n) => fx(n, 'pop', 500 + i * 200, 400)); fx(id + 't', 'fade', 560 + i * 200, 400);
+    });
+    add({ k: 'rect', name: 'rw', x: 1110, y: 466, w: 690, h: 300, r: 26, fill: C.white, line: { c: C.line, w: 1.5 }, sh: 'soft' }); rise(['rw'], 1300, 650, 22);
+    label('rwl', 'WHY REGISTER DURING THE M.TECH', 1142, 488, 640, { c: C.cyt }); fx('rwl', 'fade', 1400, 400);
+    add({ k: 'rect', name: 'ra', x: 1132, y: 526, w: 646, h: 138, r: 20, fill: C.cyl }); rise(['ra'], 1500, 600, 16);
+    label('ral', 'REGISTERED DURING THE STAY', 1158, 540, 600, { c: C.cyt, sz: 15 });
+    maxLines('rat', 'IITH licenses the IP exclusively to the startup, for equity', 22, 'semi', 590, 2);
+    text('rat', 'IITH licenses the IP exclusively to the startup, for equity', 1158, 568, 600, 34, { f: 'semi', sz: 22, c: C.ink, va: 'm', lh: 1.25 });
+    text('ras', 'iTIC: 3% for incubation + 2% for the licence', 1158, 610, 600, 34, { f: 'semi', sz: 19, c: C.cyt, va: 'm', lh: 1.2 });
+    fx('ral', 'fade', 1650, 400); fx('rat', 'fade', 1700, 400); fx('ras', 'fade', 1800, 400);
+    add({ k: 'rect', name: 'rb', x: 1132, y: 676, w: 646, h: 76, r: 20, fill: C.surf }); rise(['rb'], 2000, 600, 16);
+    label('rbl', 'REGISTERED AFTER GRADUATING', 1158, 686, 600, { c: C.mute, sz: 15 });
+    text('rbt', 'IP from work done at IITH stays with IITH', 1158, 712, 600, 32, { f: 'semi', sz: 22, c: C.body, va: 'm', lh: 1.2 });
+    fx('rbl', 'fade', 2100, 400); fx('rbt', 'fade', 2150, 400);
+    // the sequence
+    label('rsl', 'THE SEQUENCE', 122, 796, 400, { c: C.cyt }); fx('rsl', 'fade', 2400, 400);
+    const SX = (i) => 120 + i * 425, SY = 858;
+    add({ k: 'rect', name: 'rsr', x: 140, y: SY - 2, w: 1640, h: 4, r: 2, fill: C.cyl2 }); fx('rsr', 'wipe', 2450, 1100, { dir: 'left' });
+    [['THIS WEEK', 'IP disclosure and the guide’s NOC'], ['DECEMBER', 'Apply to iTIC'], ['JANUARY', 'Incubation, incorporation\nand IP licence'], ['THEN', 'DPIIT startup recognition']].forEach(([lb, t], i) => {
+      const x = SX(i), t0 = 2500 + i * 260, now = i === 0;
+      add({ k: 'oval', name: `rn${i}`, x: x + 8, y: SY - 12, w: 24, h: 24, fill: now ? CYG : C.white, line: now ? null : { c: C.cy, w: 3 }, sh: now ? 'glow' : undefined });
+      label(`rnl${i}`, lb, x + 2, SY + 22, 400, { c: now ? C.cyt : C.ink });
+      maxLines(`rnt${i}`, t, 21, 'semi', 390, 2);
+      text(`rnt${i}`, t, x, SY + 54, 400, 62, { f: 'semi', sz: 21, c: C.ink, lh: 1.3 });
+      fx(`rn${i}`, 'pop', t0, 400); fx(`rnl${i}`, 'fade', t0 + 60, 400); fx(`rnt${i}`, 'fade', t0 + 100, 400);
+    });
+  }
+
+  // =====================================================================
+  // 52 · STRATEGIC PARTNER AND INVESTOR (investor strategy)
+  L.slide({
+    hold: 7600,
+    notes: notes(`Therefore, once registered and with the first designs filed, Rapido is the first partner and investor to approach. Travel keeps people home, Adrenals can become ride credit, Rapido now delivers food through Ownly, and it raised US$240 million at a US$3 billion valuation in May 2026. The Ride + Play pilot pitch comes in February, then an investment conversation from March to May. Next, how early users will hear about HANGOUT.`, 'investor strategy, strategic partnership'),
+  });
+  chrome();
+  eyebrow('PLAN AHEAD · PARTNER AND INVESTOR');
+  title(['Rapido is the first strategic partner and', 'investor to approach, after registration', 'and the first design filing.'], { w: 1680, sz: 62, maxLines: 3 });
+  {
+    add({ k: 'rect', name: 'kp', x: 120, y: 466, w: 900, h: 524, r: 26, fill: C.surf }); rise(['kp'], 300, 650, 22);
+    label('kpl', 'WHY RAPIDO', 152, 490, 400, { c: C.cyt }); fx('kpl', 'fade', 400, 400);
+    [['car', 'Travel keeps people home; Adrenals convert to ride credit (Ride + Play)', ''], ['utensils', 'Rapido now runs food delivery (Ownly),\nmatching HANGOUT’s food rewards', ''],
+      ['trending-up', 'Raised US$240 million at a US$3 billion valuation in May 2026', 'Prosus, WestBridge and Accel'], ['map-pinned', 'Operates in 400+ cities', '']].forEach(([ic, t, s], i) => {
+      const y = 534 + i * 100, id = `kr${i}`;
+      badge(id, ic, 152, y + 6, 56, i === 2 ? 'solid' : 'tint');
+      maxLines(id + 't', t, 22, 'semi', 760, 2);
+      text(id + 't', s ? [{ t: t + '\n', f: 'semi', sz: 22, c: C.ink }, { t: s, sz: 18, c: C.mute }] : t, 230, y, 770, 70, { f: 'semi', sz: 22, c: C.ink, va: 'm', lh: 1.3 });
+      [id, id + '_i'].forEach((n) => fx(n, 'pop', 500 + i * 260, 400)); fx(id + 't', 'fade', 560 + i * 260, 400);
+    });
+    L.source('ksrc', 'Funding and city figures: TechCrunch and Inc42, May 2026.', 152, 942, 840, 1700);
+    add({ k: 'rect', name: 'ks', x: 1060, y: 466, w: 740, h: 524, r: 26, fill: C.white, line: { c: C.line, w: 1.5 }, sh: 'soft' }); rise(['ks'], 1800, 650, 22);
+    label('ksl', 'PITCH SEQUENCE', 1092, 490, 300, { c: C.cyt }); fx('ksl', 'fade', 1900, 400);
+    const pw = Math.ceil(L.tw('RAPIDO (PITCH PLANNED)', 15, 'bold', 0.1)) + 40;
+    pill('kpp', 'RAPIDO (PITCH PLANNED)', 1800 - 32 - pw, 486, pw, 34, 'tint'); fx('kpp', 'pop', 1950, 400);
+    const VX = 1104;
+    add({ k: 'rect', name: 'kvr', x: VX - 2, y: 560, w: 4, h: 320, r: 2, fill: C.cyl2 }); fx('kvr', 'fade', 2000, 500);
+    [['FEBRUARY', 'Ride + Play partnership pilot pitch', 'After incorporation and the Batch 1 design filing,\nso nothing unprotected is shown'],
+      ['MARCH–MAY', 'Investment conversation', 'Backed by traction from the fest and partner venues'],
+      ['LATER', 'Other strategic and angel investors', '']].forEach(([lb, h, d], i) => {
+      const y = 548 + i * 150, t0 = 2100 + i * 380, first = i === 0;
+      add({ k: 'oval', name: `kn${i}`, x: VX - 12, y: y + 2, w: 24, h: 24, fill: first ? CYG : C.white, line: first ? null : { c: C.cy, w: 3 }, sh: first ? 'glow' : undefined });
+      label(`knl${i}`, lb, VX + 30, y, 400, { c: first ? C.cyt : C.ink });
+      text(`knh${i}`, h, VX + 30, y + 30, 640, 34, { f: 'semi', sz: 24, c: C.ink, va: 'm', lh: 1.2 });
+      if (d) { maxLines(`knd${i}`, d, 19, 'body', 620, 2); text(`knd${i}`, d, VX + 30, y + 68, 640, 54, { sz: 19, lh: 1.35 }); fx(`knd${i}`, 'fade', t0 + 160, 400); }
+      fx(`kn${i}`, 'pop', t0, 400); fx(`knl${i}`, 'fade', t0 + 60, 400); fx(`knh${i}`, 'fade', t0 + 100, 400);
+    });
+  }
+
+  // =====================================================================
+  // 53 · DOCUMENTARY (communication strategy, brand building)
+  L.slide({
+    hold: 7600,
+    notes: notes(`And early users should hear about HANGOUT before any ad spend. A short documentary, filming now in Indian arcades and game zones, follows owners, players and the weekday gap, with footage by the end of February and release by the end of March. Venues give filming permission in their letters of support, and no game-look screen appears on camera before the designs are filed. Next, the case study.`, 'communication strategy, brand building'),
+  });
+  chrome();
+  eyebrow('PLAN AHEAD · DOCUMENTARY');
+  title(['A documentary on India’s arcade culture will', 'reach early adopters before any ad spend.'], { w: 1680 });
+  {
+    add({ k: 'rect', name: 'dw', x: 120, y: 410, w: 960, h: 300, r: 26, fill: C.surf }); rise(['dw'], 300, 650, 22);
+    badge('dwb', 'clapperboard', 152, 442, 64, 'solid'); ['dwb', 'dwb_i'].forEach((n) => fx(n, 'pop', 450, 400));
+    label('dwl', 'WHAT', 236, 458, 300, { c: C.cyt });
+    text('dwt', 'A short documentary filmed in\nIndian arcades and game zones', 152, 528, 880, 84, { f: 'semi', sz: 30, c: C.ink, lh: 1.25 });
+    fx('dwl', 'fade', 500, 400); fx('dwt', 'fade', 560, 400);
+    let cx = 152;
+    ['Owners', 'Players', 'The weekday gap', 'How outings are changing'].forEach((t, i) => {
+      const w = Math.ceil(L.tw(t, 19, 'semi')) + 40;
+      add({ k: 'rect', name: `dc${i}`, x: cx, y: 638, w, h: 44, r: 22, fill: C.white, line: { c: C.cy, w: 1.5 }, t, f: 'semi', sz: 19, c: C.cyt, align: 'c', va: 'm' });
+      fx(`dc${i}`, 'pop', 800 + i * 140, 400);
+      cx += w + 12;
+    });
+    add({ k: 'rect', name: 'dn', x: 1110, y: 410, w: 690, h: 300, r: 26, fill: C.white, line: { c: C.line, w: 1.5 }, sh: 'soft' }); rise(['dn'], 1400, 650, 22);
+    label('dnl', 'WHEN', 1142, 434, 300, { c: C.cyt }); fx('dnl', 'fade', 1500, 400);
+    const VX = 1158;
+    add({ k: 'rect', name: 'dnr', x: VX - 2, y: 488, w: 4, h: 168, r: 2, fill: C.cyl2 }); fx('dnr', 'fade', 1550, 400);
+    [['NOW', 'Filming'], ['BY END OF FEBRUARY', 'Footage and data'], ['BY END OF MARCH', 'Release']].forEach(([lb, t], i) => {
+      const y = 476 + i * 78, t0 = 1600 + i * 260, now = i === 0;
+      add({ k: 'oval', name: `dm${i}`, x: VX - 12, y: y + 6, w: 24, h: 24, fill: now ? CYG : C.white, line: now ? null : { c: C.cy, w: 3 }, sh: now ? 'glow' : undefined });
+      text(`dmt${i}`, [{ t: lb + '\n', f: 'bold', sz: 15, ls: 0.14, c: now ? C.cyt : C.mute }, { t, f: 'semi', sz: 22, c: C.ink }], VX + 30, y - 4, 560, 64, { lh: 1.3 });
+      fx(`dm${i}`, 'pop', t0, 400); fx(`dmt${i}`, 'fade', t0 + 60, 400);
+    });
+    add({ k: 'rect', name: 'dr', x: 120, y: 736, w: 960, h: 254, r: 26, fill: C.white, line: { c: C.line, w: 1.5 }, sh: 'soft' }); rise(['dr'], 2500, 650, 22);
+    label('drl', 'RULES', 152, 760, 300, { c: C.cyt }); fx('drl', 'fade', 2600, 400);
+    [['file-signature', 'Filming permission in each venue’s letter of support'], ['pen-line', 'Release forms for everyone on camera'], ['eye-off', 'No game-look screens on camera before the designs are filed']].forEach(([ic, t], i) => {
+      const y = 804 + i * 60, id = `dq${i}`;
+      badge(id, ic, 152, y + 2, 44, 'tint');
+      maxLines(id + 't', t, 21, 'semi', 840, 1);
+      text(id + 't', t, 214, y, 840, 48, { f: 'semi', sz: 21, c: C.ink, va: 'm', lh: 1.2 });
+      [id, id + '_i'].forEach((n) => fx(n, 'pop', 2700 + i * 200, 400)); fx(id + 't', 'fade', 2760 + i * 200, 400);
+    });
+    add({ k: 'rect', name: 'dp', x: 1110, y: 736, w: 690, h: 254, r: 26, fill: INKG, sh: 'card' }); rise(['dp'], 3300, 650, 22);
+    label('dpl', 'PURPOSE', 1142, 760, 300, { c: C.sky }); fx('dpl', 'fade', 3400, 400);
+    [['megaphone', 'Brand'], ['newspaper', 'Press'], ['users', 'Early users']].forEach(([ic, t], i) => {
+      const x = 1142 + i * 212, id = `dg${i}`;
+      badge(id, ic, x + 66, 818, 72, 'solid');
+      text(id + 't', t, x, 904, 200, 40, { f: 'semi', sz: 24, c: C.white, align: 'c', va: 'm', lh: 1.1 });
+      [id, id + '_i'].forEach((n) => fx(n, 'pop', 3500 + i * 180, 400)); fx(id + 't', 'fade', 3560 + i * 180, 400);
+    });
+  }
+
+  // =====================================================================
+  // 54 · CASE STUDY (research contribution, academic output)
+  L.slide({
+    hold: 7600,
+    notes: notes(`And the field research becomes a contribution others can cite. A structured case study of Indian arcade zones, built from the venue interviews and fest data, covers the business model, weekday demand, customer behaviour and the move to prepaid hours. It is written alongside the thesis, after the design filings, by the end of March or the first week of April 2027. To close, what Stage 1 shows.`, 'research contribution, academic output'),
+  });
+  chrome();
+  eyebrow('PLAN AHEAD · CASE STUDY');
+  title(['A case study on Indian arcade zones will turn', 'the field research into a citable contribution.'], { w: 1680, sz: 68 });
+  {
+    [['store', 'Venue interviews', 'The owners and managers we met'], ['flag', 'Fest data', 'From the live test']].forEach(([ic, h, d], i) => {
+      const y = 476 + i * 240, id = `ci${i}`;
+      add({ k: 'rect', name: id, x: 120, y, w: 400, h: 200, r: 26, fill: C.surf }); rise([id], 300 + i * 250, 650, 22);
+      badge(id + 'b', ic, 152, y + 30, 60, i ? 'tint' : 'deept');
+      text(id + 'h', h, 152, y + 108, 340, 36, { f: 'semi', sz: 26, c: C.ink, va: 'm', lh: 1.2 });
+      text(id + 'd', d, 152, y + 146, 340, 32, { sz: 20, c: C.body, va: 'm', lh: 1.2 });
+      [id + 'b', id + 'b_i'].forEach((n) => fx(n, 'pop', 450 + i * 250, 400)); fx(id + 'h', 'fade', 500 + i * 250, 400); fx(id + 'd', 'fade', 560 + i * 250, 400);
+      add({ k: 'line', name: id + 'a', x1: 530, y1: y + 100, x2: 588, y2: y + 100, c: C.cy, w: 3 }); fx(id + 'a', 'wipe', 900 + i * 150, 400, { dir: 'left' });
+      head(id + 'h2', 598, y + 100, 0, 14, C.cy, 1000 + i * 150);
+    });
+    add({ k: 'rect', name: 'cc', x: 610, y: 440, w: 650, h: 550, r: 28, fill: C.white, line: { c: C.cy, w: 2.5 }, sh: 'card' }); rise(['cc'], 1100, 700, 26);
+    badge('ccb', 'book-open-text', 646, 476, 64, 'solid'); ['ccb', 'ccb_i'].forEach((n) => fx(n, 'pop', 1300, 400));
+    label('ccl', 'THE CASE STUDY', 730, 492, 400, { c: C.cyt }); fx('ccl', 'fade', 1350, 400);
+    text('cct', 'Indian arcade and game zones', 646, 566, 590, 48, { f: 'semi', sz: 32, c: C.ink, va: 'm', lh: 1.15 }); fx('cct', 'fade', 1400, 400);
+    [['briefcase-business', 'Business model'], ['calendar-days', 'Weekday demand'], ['users', 'Customer behaviour'], ['hourglass', 'The move to prepaid hours']].forEach(([ic, t], i) => {
+      const y = 650 + i * 82, id = `ct${i}`;
+      if (i) { add({ k: 'line', name: id + 'l', x1: 646, y1: y - 10, x2: 1224, y2: y - 10, c: C.line, w: 1.5 }); fx(id + 'l', 'wipe', 1500 + i * 180, 400, { dir: 'left' }); }
+      badge(id, ic, 646, y + 4, 48, 'tint');
+      text(id + 't', t, 714, y, 520, 56, { f: 'semi', sz: 23, c: C.ink, va: 'm', lh: 1.2 });
+      [id, id + '_i'].forEach((n) => fx(n, 'pop', 1550 + i * 180, 400)); fx(id + 't', 'fade', 1600 + i * 180, 400);
+    });
+    add({ k: 'rect', name: 'cw', x: 1300, y: 440, w: 500, h: 240, r: 26, fill: C.surf }); rise(['cw'], 2400, 650, 22);
+    label('cwl', 'WHEN', 1332, 464, 300, { c: C.cyt }); fx('cwl', 'fade', 2500, 400);
+    maxLines('cwt', 'By end of March or the first week of April 2027', 28, 'semi', 430, 3);
+    text('cwt', 'By end of March or the first week of April 2027', 1332, 504, 440, 150, { f: 'semi', sz: 28, c: C.ink, lh: 1.3 }); fx('cwt', 'fade', 2550, 400);
+    add({ k: 'rect', name: 'co', x: 1300, y: 706, w: 500, h: 284, r: 26, fill: INKG, sh: 'card' }); rise(['co'], 2800, 650, 22);
+    label('col', 'OUTPUT', 1332, 730, 300, { c: C.sky }); fx('col', 'fade', 2900, 400);
+    text('cot', 'A case study for teaching and publication', 1332, 770, 440, 84, { f: 'semi', sz: 28, c: C.white, lh: 1.25 }); fx('cot', 'fade', 2950, 400);
+    maxLines('cod', 'Written alongside the thesis,\nafter the design filings', 20, 'body', 430, 2);
+    text('cod', 'Written alongside the thesis,\nafter the design filings', 1332, 884, 440, 60, { sz: 20, c: C.faint, lh: 1.35 }); fx('cod', 'fade', 3050, 400);
+  }
+
+  // =====================================================================
+  // 55 · CLOSING (reference closing with the city map)
   L.slide({
     transition: { type: 'fade', dur: 1000 }, hold: 9000,
-    notes: notes(`To close: the problem section showed friend groups staying home while venues sit empty on weekdays, design thinking traced it to the effort around the outing, and the market section chose students and young professionals in friend groups. The value proposition puts the whole outing in one app, the urgent hypotheses are confirmed, the strategy and financials show a model owners accept that turns cash-positive, and the proof of concept is in place. The two QR codes open the app demo and the venue profiles. Thank you; I welcome your questions.`, 'conclusion'),
+    notes: notes(`To close: the problem section showed friend groups staying home while venues sit empty on weekdays, design thinking traced it to the effort around the outing, and the market section chose students and young professionals in friend groups. The value proposition puts the whole outing in one app, the urgent hypotheses are confirmed, the strategy and financials show a model owners accept that turns cash-positive, and the proof of concept and the plan ahead are in place. The two QR codes open the app demo and the venue profiles. Thank you; I welcome your questions.`, 'conclusion'),
   });
   L.video('vid_cover2', 'coverloop', 960, 0, 960, 1080, 'The opening scene returns: friends converge on a pin surrounded by nearby activities.');
   fx('vid_cover2', 'play', 300);
@@ -535,13 +784,13 @@ module.exports = (L) => {
     add({ k: 'text', name: 'eyebrow', x: 122, y: 92, w: 800, h: 32, t: 'CLOSING · WHAT STAGE 1 SHOWS', f: 'bold', sz: 19, ls: 0.14, c: C.cyt, va: 'm' });
     fx('eyebrow', 'fade', 250, 500);
     const tl = ['Stage 1 shows a real problem,', 'a validated concept and', 'a working plan.'];
-    tl.forEach((ln) => { const lw = L.tw(ln, 54, 'disp', -0.025); if (lw > 800) L.warn.push(`slide 50: title line too wide (${Math.round(lw)}): ${ln}`); });
+    tl.forEach((ln) => { const lw = L.tw(ln, 54, 'disp', -0.025); if (lw > 800) L.warn.push(`slide 55: title line too wide (${Math.round(lw)}): ${ln}`); });
     add({ k: 'text', name: 'title', x: 118, y: 128, w: 820, h: 196, t: tl.join('\n'), f: 'disp', sz: 54, ls: -0.025, lh: 1.08, c: C.ink });
     fx('title', 'rise', 350, 800, { dy: 30 });
     const S = [['PROBLEM', 'Friend groups stay home; venues sit empty on weekdays'], ['HYPOTHESES', 'Every urgent hypothesis is confirmed; the rest are in testing'],
       ['DESIGN THINKING', 'The root cause is the effort around the outing'], ['STRATEGY', 'Resale with no commission fits owners and the environment'],
       ['MARKET', 'Students and young professionals in friend groups come first'], ['FINANCIALS', 'Modest start-up costs, and the business turns cash-positive'],
-      ['VALUE PROPOSITION', 'The whole outing in one app, with venues paid upfront'], ['PROOF OF CONCEPT', 'Wireframes, agreed venues and an IP plan are in place']];
+      ['VALUE PROPOSITION', 'The whole outing in one app, with venues paid upfront'], ['PROOF OF CONCEPT', 'Wireframes and agreed venues today, and a dated plan ahead']];
     S.forEach(([lb, t], i) => {
       const c = i % 2, r = Math.floor(i / 2), x = 120 + c * 410, y = 352 + r * 88, id = `cs${i}`;
       label(id + 'l', lb, x + 2, y, 380, { c: C.cyt, sz: 15 });
