@@ -494,7 +494,7 @@ module.exports = (L) => {
   // 13 · VENUE FINDINGS
   L.slide({
     hold: 8200,
-    notes: notes(`Venue owners described the same gap from their side. Every owner wants to be found and booked online, because many venues sit far away or on upper mall floors, yet most do not want price comparison, and waiting lists still live in a notebook. Booking apps take about 10%, and as one owner put it, "By charging commission, no arcade zone owner is happy"; owners shared real numbers only after repeat visits and a promise of confidentiality, and one parent told us parents get bored waiting. Next, both sides come together in two empathy maps.`, 'venue research findings (empathise)'),
+    notes: notes(`Venue owners described the same gap from their side. Every owner wants to be found and booked online, because many venues sit far away or on upper mall floors, yet most do not want price comparison, and waiting lists still live in a notebook. Booking apps take about 10%, and no owner likes commission; owners shared real numbers only after repeat visits and a promise of confidentiality, and one parent told us parents get bored waiting, so HANGOUT should list every venue, skip price comparison and pay upfront. Next, both sides come together in two empathy maps.`, 'venue research findings (empathise)'),
   });
   chrome();
   eyebrow('DESIGN THINKING · WHAT VENUE OWNERS SAID');
@@ -511,9 +511,9 @@ module.exports = (L) => {
       rise([`w${i}`, `wb${i}`, `wb${i}_i`, `wh${i}`, `wd${i}`], 400 + i * 260, 750, 30);
     });
     add({ k: 'rect', name: 'qt', x: 120, y: 798, w: 900, h: 160, r: 26, fill: INKG });
-    add({ k: 'icon', name: 'qt_i', x: 154, y: 830, s: 36, icon: 'quote', c: C.sky, sw: 2.2 });
-    text('qt_t', '“By charging commission, no arcade zone owner is happy.”', 210, 820, 780, 90, { f: 'semi', sz: 28, c: C.white, lh: 1.3 });
-    text('qt_s', 'A venue owner, in interview', 210, 912, 700, 30, { sz: 19, c: C.faint });
+    add({ k: 'icon', name: 'qt_i', x: 154, y: 834, s: 36, icon: 'lightbulb', c: C.sky, sw: 2.2 });
+    label('qt_s', 'WHAT IT MEANS FOR HANGOUT', 210, 830, 700, { c: C.sky });
+    text('qt_t', 'List every venue, skip price comparison and pay for hours upfront.', 210, 866, 780, 80, { f: 'semi', sz: 27, c: C.white, lh: 1.3 });
     rise(['qt', 'qt_i', 'qt_t', 'qt_s'], 1200, 750, 30);
     label('ol', 'WHAT WE OBSERVED', 1102, 412, 500);
     fx('ol', 'fade', 1700, 400);
