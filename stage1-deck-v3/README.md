@@ -5,6 +5,7 @@ The 55-slide Stage 1 presentation for 11 December 2026, built from the full brie
 | File | What it is |
 | --- | --- |
 | `hangout-stage1-v3-slides-1-55.pptx` | All 55 slides in one file, with Morph transitions, timed entrance animations, counting numbers and the pitch deck's cover clip. Speaker notes on every slide. |
+| `hangout-stage1-v3-slides-1-55.pdf` | All 55 slides as a PDF, one page per slide in its final state, rendered at 4K (no animation or speaker notes). |
 | `hangout-stage1-v3-batch4-preview-1080p.mp4` | Slides 39–55 playing through on their own, 1920×1080, 60 fps (2 min 33 s). It opens on the morph out of slide 38. |
 | `hangout-stage1-v3-batch3-preview-1080p.mp4` | Slides 26–38, the same way (2 min 12 s), rendered again for the slide 31 change. It opens on the morph out of slide 25. |
 | `hangout-stage1-v3-batch2-preview-1080p.mp4` | Slides 14–25, the same way (1 min 50 s). It opens on the morph out of slide 13. |
