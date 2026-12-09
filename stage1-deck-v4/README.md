@@ -1,14 +1,16 @@
 # HANGOUT · M.Tech Stage 1 presentation, v4
 
-This is the 58-slide Stage 1 presentation for 11 December 2026 (30 minutes). It follows the new brief and is built in four batches: slides 1–15, 16–30, 31–45 and 46–58. The design, motion and build engine come from the hangout pitch deck; every word and number comes from the brief. **This folder now holds batches 1 and 2 (slides 1–30).** Batch 3 follows once you approve batch 2.
+This is the 58-slide Stage 1 presentation for 11 December 2026 (30 minutes). It follows the new brief and is built in four batches: slides 1–15, 16–30, 31–45 and 46–58. The design, motion and build engine come from the hangout pitch deck; every word and number comes from the brief. **This folder now holds batches 1 to 3 (slides 1–45).** Batch 4 follows once you approve batch 3.
 
 | File | What it is |
 | --- | --- |
-| `hangout-stage1-v4-slides-1-30.pptx` | Slides 1–30 with Morph transitions, timed entrance animations, counting numbers and the pitch deck's cover clip. Every slide has speaker notes. It replaces the earlier slides 1–15 file. |
+| `hangout-stage1-v4-slides-1-45.pptx` | Slides 1–45 with Morph transitions, timed entrance animations, counting numbers and the pitch deck's cover clip. Every slide has speaker notes. It replaces the earlier slides 1–30 file. |
 | `hangout-stage1-v4-batch1.pdf` | Slides 1–15 in their final state, rendered at 4K, one slide per page. It has no animation and no speaker notes. |
 | `hangout-stage1-v4-batch2.pdf` | Slides 16–30, the same way. |
+| `hangout-stage1-v4-batch3.pdf` | Slides 31–45, the same way. |
 | `hangout-stage1-v4-batch1-preview-1080p.mp4` | Slides 1–15 playing through on their own at 1920×1080, 60 fps (2 min 12 s). |
 | `hangout-stage1-v4-batch2-preview-1080p.mp4` | Slides 16–30, the same way (2 min 18 s). |
+| `hangout-stage1-v4-batch3-preview-1080p.mp4` | Slides 31–45, the same way (2 min 21 s). |
 | `fonts/` | Inter and Inter Display, the pitch deck's fonts (SIL Open Font License, see `fonts/OFL.txt`). |
 | `source/` | The code that builds the deck, the preview video and the stills from one spec. |
 
@@ -20,11 +22,11 @@ This is the 58-slide Stage 1 presentation for 11 December 2026 (30 minutes). It 
 
 ## How the deck follows the brief
 
-- **One story in time order.** The deck has no section headings, dividers, tracker or stage labels. Each eyebrow is a date and a topic only; "OPENING" on slides 2 and 3 is the brief's own wording. Every headline states a conclusion.
-- **Frameworks are drawn, never named.** Examples: the staircase on 8, the research tree on 9, the two four-part maps on 14, the why-tree on 15, the journey curve on 20, the square-and-circle canvases on 25 and 26, and the 2×2 matrix on 28. Their names appear only in the notes, on the "Covers: …" line.
+- **One story in time order.** The deck has no section headings, dividers, tracker or stage labels. Each eyebrow is a date and a topic only; "OPENING" on slides 2 and 3 and "AN OPEN CHALLENGE" on 37 are the brief's own wording. Every headline states a conclusion.
+- **Frameworks are drawn, never named.** Examples: the staircase on 8, the research tree on 9, the two four-part maps on 14, the why-tree on 15, the journey curve on 20, the square-and-circle canvases on 25 and 26, the 2×2 matrix on 28, the six letter circles on 33–35, the cross of five cards on 36, the nine-block grid on 44 and the chevron chain on 45. Their names appear only in the notes, on the "Covers: …" line.
 - **Design.** The pitch deck's look: a white background, its cyans, deep blue (#0B5FA5) for the venue side, Inter Display and Inter at its sizes, the "hangout." wordmark, and the "NN / 58" counter with its progress line. Slides change with Morph (900 ms) and the cover fades in (1000 ms), as in the pitch deck.
-- **Motion.** Each slide builds in reading order: data first, then what it means. Numbers count up on rolling digits in the pitch deck's odometer style. Every move settles within about a second. There are no endless loops, no confetti and no flashing. Batch 2 adds a card flip (the pillar tiles on 21, the AFTER lines on 30), a loop that spins once and one that breaks with a single shake (22), a headline that rises phrase by phrase (27), and badges that fly from their chips into the matrix (28). Every repeat runs once and stops.
-- **Speaker notes.** Each note has 3–4 sentences in simple Indian English: 59–84 words, about 24–34 seconds. Each opens by linking to the slide before and closes by setting up the next. Each ends with "Covers: …", worded exactly as in the brief.
+- **Motion.** Each slide builds in reading order: data first, then what it means. Numbers count up on rolling digits in the pitch deck's odometer style. Every move settles within about a second. There are no endless loops, no confetti and no flashing. Batch 2 adds a card flip (the pillar tiles on 21, the AFTER lines on 30), a loop that spins once and one that breaks with a single shake (22), a headline that rises phrase by phrase (27), and badges that fly from their chips into the matrix (28). Batch 3 adds a flag that waves once (31), a donut that sweeps while its centre number rolls up (32), fact rows that enter alternately from left and right (33–35), cards that slide in from their own sides with arrows drawing inward (36), a full-dark statement that builds phrase by phrase with one accent glow (37), bars whose connectors draw to their answer chips row by row (38), a dot that travels up-right and glows once (40), 45 hour blocks that fill before the break-even marker drops in (43), and chevrons that arrive like a conveyor (45). Every repeat runs once and stops.
+- **Speaker notes.** Each note has 3–4 sentences in simple Indian English: 59–84 words, about 24–34 seconds. As the brief asks, the three environment slides (33–35) run longer, 106–112 words (about 45 seconds), and the open challenge (37) is shorter, 37 words (about 15 seconds). Each opens by linking to the slide before and closes by setting up the next. Each ends with "Covers: …", worded exactly as in the brief.
 
 ## The checks from Part 6: batch 1 (slides 1–15)
 
@@ -137,12 +139,72 @@ The script also flagged numbers that look alike, but each is a different fact:
 - 29: the H6 result "most venues willing" and the H7 result "most prefer engagement tools".
 - Placeholder: slide 21 shows four of the six pillar tiles as "Name to come". The two named pillars are Crowd Energy and Memories.
 
+## The checks from Part 6: batch 3 (slides 31–45)
+
+**1. Headlines, read as one story.** The remaining beliefs show early signals and face a live test in January. Prepaid packs and weekday visits are welcome if the place is near. Policy, the economy, young customers and the payment rails all favour the platform, while the rules and the climate shape how it is built. In the industry, rivalry, buyers and substitutes are strong, and fragmented independent venues are the opening. No venue advertises itself with a District link. The real rival is the sofa, and every reason people stay home has an answer. The booking apps sell tickets but none plans the whole outing, and District can copy features but not trust, risk-taking and memories. Founder skills and the IIT Hyderabad ecosystem make this buildable. Owners reject commission, so HANGOUT buys their hours upfront, and every ₹200 hour creates value for all three parties. The business runs on bulk-bought hours resold below walk-in price, and HANGOUT runs the core of the chain.
+
+| # | Eyebrow | Headline | Covers (in the notes) |
+| --- | --- | --- | --- |
+| 31 | DECEMBER 2026 · TESTING NOW | The remaining beliefs show positive early signals and face a live test in January. | validation in progress |
+| 32 | JULY–DECEMBER 2026 · SURVEY 2 | Prepaid packs and weekday visits are welcome, if the place is near. | viability testing (prepaid demand, weekday demand) |
+| 33 | DECEMBER 2026 · THE WIDER ENVIRONMENT | Policy and the economy both favour an organised, verified outing platform. | PESTLE (political, economic) |
+| 34 | DECEMBER 2026 · THE WIDER ENVIRONMENT | Young customers want shared experiences, and the payment rails are ready. | PESTLE (social, technological) |
+| 35 | DECEMBER 2026 · THE WIDER ENVIRONMENT | The rules and the climate shape how HANGOUT is built. | PESTLE (legal, environmental) |
+| 36 | DECEMBER 2026 · THE INDUSTRY | Rivalry, buyers and substitutes are strong; fragmented independent venues are the opening. | Porter's five forces |
+| 37 | AN OPEN CHALLENGE | Show me one activity zone in Hyderabad advertising itself with a District link, and I will drop this thesis. | competitor analysis (opening) |
+| 38 | JULY–DECEMBER 2026 · WHY PEOPLE STAY HOME | The real rival is the sofa, and we know why people stay home. | substitute analysis |
+| 39 | DECEMBER 2026 · THE COMPETITION | District and the booking apps sell tickets; none plans the whole outing or cares for the venue. | competitor analysis |
+| 40 | DECEMBER 2026 · WHY WE WIN | District can copy features in a quarter; it cannot copy trust, risk-taking and memories. | positioning, defensibility |
+| 41 | DECEMBER 2026 · OUR STRENGTHS | Founder skills, field access and the IIT Hyderabad ecosystem make this buildable. | competencies, firm positioning |
+| 42 | DECEMBER 2026 · HOW IT EARNS | Owners reject commission, so HANGOUT buys their hours upfront. | revenue model options |
+| 43 | DECEMBER 2026 · THE ₹200 HOUR | Every ₹200 hour creates value for all three parties. | value creation and capture, unit economics |
+| 44 | DECEMBER 2026 · THE BUSINESS MODEL | The business runs on bulk-bought hours resold below walk-in price. | business model canvas |
+| 45 | DECEMBER 2026 · HOW VALUE IS DELIVERED | HANGOUT runs the core of the chain and partners for the rest. | value chain, in-house vs outsourced activities |
+
+**2. No section, stage or framework names on any slide.** I checked every slide's text with a script and by eye. No framework is named. A few labels that sound like method words are the brief's own wording:
+- The eyebrow "THE BUSINESS MODEL" (44) and the nine block labels on that slide, such as KEY PARTNERS and VALUE PROPOSITIONS.
+- The six letter circles P E S T L E on 33–35, and the WHAT IT MEANS FOR HANGOUT bars.
+- "FIRM POSITIONING" (41), "SUPPORT ACTIVITIES" and "PRIMARY ACTIVITIES · ALL IN-HOUSE" (45), and "VERDICT" (36).
+- The script also flagged "persona" on 36. It is part of the word "personalisation".
+
+**3. No statistic appears twice.** In one place the brief repeats a value, so I replaced the repeat with words that keep the meaning: the last matrix row on 39 says "Venue paid upfront, no commission". "0% commission" appears only on slide 27.
+
+The script also flagged numbers that look alike, but each is a different fact:
+- 50%: "maybe, if near me" (32), the booking apps' 25–50% discounts (36) and "no time" (38). Earlier: high prices (6) and going out with family (11).
+- 51% and 15%: weekday-visit answers (32) against the one-more-app answers (24).
+- 18%: "often" for a weekday visit (32) against the GST rate (33).
+- 38%: "yes" to the prepaid pack (32) against "don't know good places" (38).
+- 30%: the pack's "30% less" (32), amusement spend up 30–40% (33), "within 30 minutes" of travel (35) and "about 30 minutes of play" (38). Earlier: 30% on 11 and the 30% adoption input on 18.
+- 20%: "prefer staying home" (38) against the price, crowding and mall figures on 5–7.
+- 5%: the GST rate (33) against "only 5% said their current way is fine" (24).
+- 40%: amusement spend up 30–40% (33) against malls more than 40% vacant (7).
+- 58%: District's order growth (39) against a survey answer (24).
+- 22, 18, 25 and 26 are dates, durations or pointers: "slides 22 and 24" (31), "22 August 2025" (33), "over 18 months" and "2025–26" (35), "FY25" (39).
+- "51 venue interviews" (37) and "n = 217" (32, 38) are the brief's sample-size citations.
+- Slide 37's muted line and slide 38's substitutes strip are longer than the 14-word guide because they are the brief's exact wording.
+
+**4. Hard rules.**
+- There are no phones in this batch, and no other app screens.
+- There are no QR codes. "QR check-in" and "QR passes" (34) and "App and venue QR" (44) are the brief's wording, as text only.
+- "Wallet" and "Coins" appear nowhere. Rewards are always Adrenals (32, 35, 43), with the potion icon on 38.
+- There is no "validated", "signed", "free", "rent" or "India's first". "IP filings" (44, 45) is the brief's wording for a cost and a partner task; nothing is said to be filed. The notes on 40 say "once registered".
+- No owners or staff are named. The quote on 42 is credited to "A venue owner, in our interviews."
+- Rapido is not named in this batch. Slide 44 says "a ride partner, pitch planned", as the brief does.
+- The fest on 31 is named only as "the fest", so no ticket prices or venue terms appear.
+- Research counts are only 51 and 217 in this batch.
+
+**5. Cover motion.** This applies to batch 1 only. Nothing in this batch changes the cover.
+
+**6. Sample values and placeholders.** This batch has no [SAMPLE] values and no placeholders.
+
+One build note: on slide 43 the two card numbers (₹116.67 and ₹83.33) count up frame by frame instead of on rolling digits. The cards sit one above the other, and the rolling-digit masks of each would cover the other card while it rolls.
+
 ## Rebuilding from source
 
-The `source/` folder holds the engine (`lib.js`, `pptx.js`, `deck.js`), the batch files (`b1.js`, `b2.js`), the motion clips (`clips/`), the preview player (`player/`) and the checks (`check.js` for the brief's rules, `fit.js` for text fit). You need Node 18+, the packages in `package.json`, Chromium for Playwright, and ffmpeg.
+The `source/` folder holds the engine (`lib.js`, `pptx.js`, `deck.js`), the batch files (`b1.js`, `b2.js`, `b3.js`), the motion clips (`clips/`), the preview player (`player/`) and the checks (`check.js` for the brief's rules, `fit.js` for text fit). You need Node 18+, the packages in `package.json`, Chromium for Playwright, and ffmpeg.
 
 ```bash
-node deck.js out/hangout-stage1-v4.pptx out_clips 2
+node deck.js out/hangout-stage1-v4.pptx out_clips 3
 ```
 
 The last number is the last batch to build.
