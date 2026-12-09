@@ -1,11 +1,12 @@
 # HANGOUT · M.Tech Stage 1 presentation, v4
 
-This is the 58-slide Stage 1 presentation for 11 December 2026 (30 minutes). It follows the new brief and is built in four batches: slides 1–15, 16–30, 31–45 and 46–58. The design, motion and build engine come from the hangout pitch deck; every word and number comes from the brief. **This folder now holds all four batches: the full deck, slides 1–58.**
+This is the 58-slide Stage 1 presentation for 11 December 2026 (30 minutes). It follows the new brief and is built in four batches: slides 1–15, 16–30, 31–45 and 46–58. The design, motion and build engine come from the hangout pitch deck; every word and number comes from the brief. **This folder holds the final deck: all four batches combined, slides 1–58, as one PPTX and one PDF.**
 
 | File | What it is |
 | --- | --- |
-| `hangout-stage1-v4-slides-1-58.pptx` | The full deck, slides 1–58, with Morph transitions, timed entrance animations, counting numbers, the pitch deck's cover clip and the closing map clip. Every slide has speaker notes. It replaces the earlier slides 1–45 file. |
-| `hangout-stage1-v4-batch1.pdf` | Slides 1–15 in their final state, rendered at 4K, one slide per page. It has no animation and no speaker notes. |
+| `hangout-stage1-v4-final.pptx` | **The final deck**, slides 1–58, with Morph transitions, timed entrance animations, counting numbers, the pitch deck's cover clip and the closing map clip. Every slide has speaker notes. |
+| `hangout-stage1-v4-final.pdf` | **The final PDF**, all 58 slides in their final state, rendered at 4K, one slide per page (about 31 MB). It has no animation and no speaker notes. |
+| `hangout-stage1-v4-batch1.pdf` | Slides 1–15 only, the same way as the final PDF. |
 | `hangout-stage1-v4-batch2.pdf` | Slides 16–30, the same way. |
 | `hangout-stage1-v4-batch3.pdf` | Slides 31–45, the same way. |
 | `hangout-stage1-v4-batch4.pdf` | Slides 46–58, the same way. |
@@ -283,3 +284,13 @@ The last number is the last batch to build.
 ```bash
 node check.js out/scene.json
 ```
+
+```bash
+node player/render_preview.js out/scene.json out_clips out/ends4k --ends --scale 2
+```
+
+```bash
+python3 mkpdf.py out/ends4k hangout-stage1-v4-final.pdf "HANGOUT · M.Tech Stage 1 presentation · 11 December 2026" 1 58
+```
+
+These render every slide's final frame at 3840×2160 and combine all 58 into the final PDF.
