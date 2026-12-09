@@ -1,16 +1,18 @@
 # HANGOUT · M.Tech Stage 1 presentation, v4
 
-This is the 58-slide Stage 1 presentation for 11 December 2026 (30 minutes). It follows the new brief and is built in four batches: slides 1–15, 16–30, 31–45 and 46–58. The design, motion and build engine come from the hangout pitch deck; every word and number comes from the brief. **This folder now holds batches 1 to 3 (slides 1–45).** Batch 4 follows once you approve batch 3.
+This is the 58-slide Stage 1 presentation for 11 December 2026 (30 minutes). It follows the new brief and is built in four batches: slides 1–15, 16–30, 31–45 and 46–58. The design, motion and build engine come from the hangout pitch deck; every word and number comes from the brief. **This folder now holds all four batches: the full deck, slides 1–58.**
 
 | File | What it is |
 | --- | --- |
-| `hangout-stage1-v4-slides-1-45.pptx` | Slides 1–45 with Morph transitions, timed entrance animations, counting numbers and the pitch deck's cover clip. Every slide has speaker notes. It replaces the earlier slides 1–30 file. |
+| `hangout-stage1-v4-slides-1-58.pptx` | The full deck, slides 1–58, with Morph transitions, timed entrance animations, counting numbers, the pitch deck's cover clip and the closing map clip. Every slide has speaker notes. It replaces the earlier slides 1–45 file. |
 | `hangout-stage1-v4-batch1.pdf` | Slides 1–15 in their final state, rendered at 4K, one slide per page. It has no animation and no speaker notes. |
 | `hangout-stage1-v4-batch2.pdf` | Slides 16–30, the same way. |
 | `hangout-stage1-v4-batch3.pdf` | Slides 31–45, the same way. |
+| `hangout-stage1-v4-batch4.pdf` | Slides 46–58, the same way. |
 | `hangout-stage1-v4-batch1-preview-1080p.mp4` | Slides 1–15 playing through on their own at 1920×1080, 60 fps (2 min 12 s). |
 | `hangout-stage1-v4-batch2-preview-1080p.mp4` | Slides 16–30, the same way (2 min 18 s). |
 | `hangout-stage1-v4-batch3-preview-1080p.mp4` | Slides 31–45, the same way (2 min 21 s). |
+| `hangout-stage1-v4-batch4-preview-1080p.mp4` | Slides 46–58, the same way (1 min 56 s). |
 | `fonts/` | Inter and Inter Display, the pitch deck's fonts (SIL Open Font License, see `fonts/OFL.txt`). |
 | `source/` | The code that builds the deck, the preview video and the stills from one spec. |
 
@@ -23,10 +25,10 @@ This is the 58-slide Stage 1 presentation for 11 December 2026 (30 minutes). It 
 ## How the deck follows the brief
 
 - **One story in time order.** The deck has no section headings, dividers, tracker or stage labels. Each eyebrow is a date and a topic only; "OPENING" on slides 2 and 3 and "AN OPEN CHALLENGE" on 37 are the brief's own wording. Every headline states a conclusion.
-- **Frameworks are drawn, never named.** Examples: the staircase on 8, the research tree on 9, the two four-part maps on 14, the why-tree on 15, the journey curve on 20, the square-and-circle canvases on 25 and 26, the 2×2 matrix on 28, the six letter circles on 33–35, the cross of five cards on 36, the nine-block grid on 44 and the chevron chain on 45. Their names appear only in the notes, on the "Covers: …" line.
+- **Frameworks are drawn, never named.** Examples: the staircase on 8, the research tree on 9, the two four-part maps on 14, the why-tree on 15, the journey curve on 20, the square-and-circle canvases on 25 and 26, the 2×2 matrix on 28, the six letter circles on 33–35, the cross of five cards on 36, the nine-block grid on 44, the chevron chain on 45, the referral loop on 46, the cost sheet on 47 and the three-level console tree on 50. Their names appear only in the notes, on the "Covers: …" line.
 - **Design.** The pitch deck's look: a white background, its cyans, deep blue (#0B5FA5) for the venue side, Inter Display and Inter at its sizes, the "hangout." wordmark, and the "NN / 58" counter with its progress line. Slides change with Morph (900 ms) and the cover fades in (1000 ms), as in the pitch deck.
-- **Motion.** Each slide builds in reading order: data first, then what it means. Numbers count up on rolling digits in the pitch deck's odometer style. Every move settles within about a second. There are no endless loops, no confetti and no flashing. Batch 2 adds a card flip (the pillar tiles on 21, the AFTER lines on 30), a loop that spins once and one that breaks with a single shake (22), a headline that rises phrase by phrase (27), and badges that fly from their chips into the matrix (28). Batch 3 adds a flag that waves once (31), a donut that sweeps while its centre number rolls up (32), fact rows that enter alternately from left and right (33–35), cards that slide in from their own sides with arrows drawing inward (36), a full-dark statement that builds phrase by phrase with one accent glow (37), bars whose connectors draw to their answer chips row by row (38), a dot that travels up-right and glows once (40), 45 hour blocks that fill before the break-even marker drops in (43), and chevrons that arrive like a conveyor (45). Every repeat runs once and stops.
-- **Speaker notes.** Each note has 3–4 sentences in simple Indian English: 59–84 words, about 24–34 seconds. As the brief asks, the three environment slides (33–35) run longer, 106–112 words (about 45 seconds), and the open challenge (37) is shorter, 37 words (about 15 seconds). Each opens by linking to the slide before and closes by setting up the next. Each ends with "Covers: …", worded exactly as in the brief.
+- **Motion.** Each slide builds in reading order: data first, then what it means. Numbers count up on rolling digits in the pitch deck's odometer style. Every move settles within about a second. There are no endless loops, no confetti and no flashing. Batch 2 adds a card flip (the pillar tiles on 21, the AFTER lines on 30), a loop that spins once and one that breaks with a single shake (22), a headline that rises phrase by phrase (27), and badges that fly from their chips into the matrix (28). Batch 3 adds a flag that waves once (31), a donut that sweeps while its centre number rolls up (32), fact rows that enter alternately from left and right (33–35), cards that slide in from their own sides with arrows drawing inward (36), a full-dark statement that builds phrase by phrase with one accent glow (37), bars whose connectors draw to their answer chips row by row (38), a dot that travels up-right and glows once (40), 45 hour blocks that fill before the break-even marker drops in (43), and chevrons that arrive like a conveyor (45). Batch 4 adds a campaign bar that slides down and a referral loop whose arrows draw clockwise one by one, then turn once (46); a stacked bar built from the bottom, with ₹54.33 counted last (47); bars that darken as they cross the break-even line, and a cash line that dips and recovers before a pill drops in at April (48); a glowing column, checkpoints that tick in and a staircase built upward (49); phones that slide in from the right, the partner phone settling behind (50); phones that rise one by one while their steps light up (51); venue cards that flip in with their AGREED pills stamping on (52); a half-filled progress node (53); flow icons that light up along a line (54); status dots that fill (55); and the closing map, where the dotted lines turn solid one by one and the pin pulses once (58). Every repeat runs once and stops.
+- **Speaker notes.** Each note has 3–4 sentences in simple Indian English: 59–87 words, about 24–35 seconds. As the brief asks, the three environment slides (33–35) run longer, 106–112 words (about 45 seconds), and the open challenge (37) is shorter, 37 words (about 15 seconds). Each opens by linking to the slide before and closes by setting up the next. Each ends with "Covers: …", worded exactly as in the brief.
 
 ## The checks from Part 6: batch 1 (slides 1–15)
 
@@ -199,12 +201,81 @@ The script also flagged numbers that look alike, but each is a different fact:
 
 One build note: on slide 43 the two card numbers (₹116.67 and ₹83.33) count up frame by frame instead of on rolling digits. The cards sit one above the other, and the rolling-digit masks of each would cover the other card while it rolls.
 
+## The checks from Part 6: batch 4 (slides 46–58)
+
+**1. Headlines, read as one story.** Owned channels bring the first users, and every booking brings the next. Start-up needs are modest and every hour sold leaves ₹54.33, so sales grow to five packs a month and the business turns cash-positive in month four. Own funds launch it; the incubator, grants and partners scale it. One system already serves two user types with three admin levels, and every step of the outing is designed. Four venues have agreed to join. With the research and IA complete, the focus moves to building, and the first live test is secured at Elan & nVision. HANGOUT protects what it builds, registers through IIT Hyderabad's incubator so it can license its own IP, and approaches Rapido first. The close returns to the start: from one meetup to a lifestyle where activity zones feel like home.
+
+| # | Eyebrow | Headline | Covers (in the notes) |
+| --- | --- | --- | --- |
+| 46 | DECEMBER 2026 · REACHING CUSTOMERS | Owned channels bring the first users, and every booking brings the next. | communication strategy, go-to-market |
+| 47 | DECEMBER 2026 · COSTS | Start-up needs are modest, and every hour sold leaves ₹54.33. | start-up expenses, operating expenses, cost sheet |
+| 48 | DECEMBER 2026 · CASH FLOW | Sales grow to five packs a month, and the business turns cash-positive in month four. | sales forecast, income and expenses, cash flow, break-even |
+| 49 | DECEMBER 2026 · FUNDING | Own funds launch the business; the incubator, grants and partners scale it. | scenarios, sources of funds |
+| 50 | DECEMBER 2026 · WHAT IS BUILT | One system serves two user types with three admin levels. | information architecture |
+| 51 | DECEMBER 2026 · APP DESIGN | Every step of the outing is already designed. | proof of concept (product design), solution walkthrough |
+| 52 | DECEMBER 2026 · FIRST VENUES | Four venues have agreed to join, with more in the pipeline. | supply-side validation |
+| 53 | JANUARY–MAY 2027 · BUILD PATH | With the research and IA complete, the focus now moves to building the product. | technical plan, product roadmap |
+| 54 | JANUARY 2027 · LIVE TEST | The first live test is secured at Elan & nVision on a revenue-share basis. | validation experiment, path to product–market fit |
+| 55 | DECEMBER 2026–MARCH 2027 · PROTECTION | HANGOUT protects its brand, screens, code and know-how with five kinds of IP. | IP strategy |
+| 56 | DECEMBER 2026–JANUARY 2027 · REGISTRATION | The startup will be registered through IIT Hyderabad's incubator during the M.Tech, so it can license its own IP. | registration and institutional plan |
+| 57 | FEBRUARY–MAY 2027 · PARTNER AND INVESTOR | Rapido is the first strategic partner and investor to approach, after registration and the first design filing. | investor strategy, strategic partnership |
+| 58 | (no eyebrow, closing) | From one meetup to a lifestyle where activity zones feel like home. | conclusion |
+
+**2. No section, stage or framework names on any slide.** I checked every slide's text with a script and by eye. No framework is named; the referral loop, cost sheet, information architecture and roadmap appear only in the notes. Labels such as FUNDING STAIRCASE, SCENARIOS, CHECKPOINTS, INCOME STATEMENT · 2027, CASH IN HAND, MEASURES and PITCH SEQUENCE are the brief's own wording. The script flagged "Section" on 56: it is part of "Academic Section NOC", the name of an IITH office, so the check now skips that phrase.
+
+**3. No statistic appears twice.** In one place the brief repeats a value, so I left the repeat out. The Own funds step on 49 says "About ₹5 lakh in year one" and drops "about ₹1 lakh now", because ₹1,00,000 of own funds is already shown on 48. The NOW pill keeps the timing.
+
+The script also flagged numbers that look alike:
+- ₹9,000, ₹5,250 and ₹3,750: January's column in the income statement on 48 equals one 45-hour pack on 43, because January sells exactly one pack. These are the brief's table values. They are a monthly forecast, not a second showing of the pack figures.
+- 10%: the "10%+ monthly repeat bookings" checkpoint (49), against going out more than 6 times (11) and the booking-app cut (13).
+- 2%: the payment fees (47), iTIC's licence share (56) and "2% don't remember" (11).
+- 24 and 56 are a date and a pointer: "By 24 December" (55) and "Slide 56" (49).
+- 25 and 11005 on 58 are digits in the email address, as on slide 1.
+- 357 on 58 is the repeat the brief allows.
+
+**4. Hard rules.**
+- Phones appear only on 50 and 51 in this batch, each with the caption "Illustrative app design · sample data". They are still frames of the pitch deck's own screens:
+  - 50: the customer home, with the partner app behind it.
+  - 51: the venue's live crowd, the planner, the group room, and check-in with rewards.
+- Fixes to those screens:
+  - The check-in screen's QR code is now a plain ticket mark, and its confetti is gone.
+  - The planner's budget chip and the partner app's Payouts tab used a wallet icon. They now use a rupee and a banknote icon.
+- There are no QR codes anywhere. "Venue counter QR" (46), "QR check-in" (51) and "QR sign-up" (54) are the brief's wording, as text only; their icons are a store, a calendar check and a user-plus.
+- "Wallet" and "Coins" appear nowhere. Rewards are Adrenals (47, 51, 57).
+- There is no "validated", "signed", "filed", "free", "rent" or "India's first":
+  - Venues have "agreed" (52).
+  - IP statuses read To file, Under review and In place (55). "The first design filing" (57) is the brief's wording for a future step.
+- Elan & nVision is "secured … on a revenue-share basis" (54), with no ticket prices.
+- Rapido: the brief's own text for 57 names it plainly in the headline and in the WHY RAPIDO label, so I kept that and added the RAPIDO (PITCH PLANNED) pill. No person at Rapido is named. Elsewhere it appears only as "Ride + Play" (46, 57).
+- No owners, staff or contacts are named. Venues are named only as places (52).
+- The email appears only on the closing slide, as the brief asks.
+- The only research count in this batch is 357, on 58.
+
+**5. Cover motion.** This applies to batch 1 only. The closing slide reuses the cover's own map clip: it starts from the cover's last frame, turns the five dotted lines into solid accent lines one by one, pulses the pin once and holds.
+
+**6. Sample values and placeholders.** Each [SAMPLE] value carries a small "sample" tag and is listed in that slide's notes as "Sample values: …".
+- 47: start-up costs of about ₹75,000; monthly running costs of ₹2,000, ₹4,000 and ₹2,000 (about ₹8,000); and the ₹200 hour split of ₹25 Adrenals, ₹4 payment fee and ₹54.33 left.
+- 48: hours sold (45, 90, 135, 180 and 225) with monthly break-even at about 147 hours; the 2027 income statement; and cash in hand (₹1,00,000 own funds, ₹25,000 after start-up costs, and the monthly cash line).
+- This batch adds no placeholders. Two remain from earlier batches: the meetup photo on 4 and four pillar names on 21.
+- The phone screens carry the pitch deck's sample data, such as "₹850 each" and a customer named "Rahul K." in the partner app's bookings list. The caption marks them as sample data.
+
+
 ## Rebuilding from source
 
-The `source/` folder holds the engine (`lib.js`, `pptx.js`, `deck.js`), the batch files (`b1.js`, `b2.js`, `b3.js`), the motion clips (`clips/`), the preview player (`player/`) and the checks (`check.js` for the brief's rules, `fit.js` for text fit). You need Node 18+, the packages in `package.json`, Chromium for Playwright, and ffmpeg.
+The `source/` folder holds the engine (`lib.js`, `pptx.js`, `deck.js`), the batch files (`b1.js` to `b4.js`), the motion clips (`clips/`), the preview player (`player/`) and the checks (`check.js` for the brief's rules, `fit.js` for text fit). You need Node 18+, the packages in `package.json`, Chromium for Playwright, and ffmpeg.
 
 ```bash
-node deck.js out/hangout-stage1-v4.pptx out_clips 3
+node render_clips.js $PWD/out_clips solve partner live plan poll rewards --still 6600
+```
+
+```bash
+node render_clips.js $PWD/out_clips closing
+```
+
+These render the phone screens used on 50 and 51 (as stills at 6.6 s) and the closing map clip. Give the output folder as an absolute path.
+
+```bash
+node deck.js out/hangout-stage1-v4.pptx out_clips 4
 ```
 
 The last number is the last batch to build.

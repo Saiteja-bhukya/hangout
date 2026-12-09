@@ -29,7 +29,8 @@ sc.slides.forEach((s, k) => {
   const all = texts.map((x) => x[1]).join(' \n ');
   // framework and section names must not appear on slides
   const FW = /empathy map|value proposition|business model|canvas|pestle|five forces|porter|\bTAM\b|\bSAM\b|\bSOM\b|persona|journey map|problem tree|five whys|\bswot\b|design thinking|need.want.demand|value chain|unit economics|section|chapter|stage 2|proof of concept/i;
-  texts.forEach(([nm, t]) => { if (FW.test(t) && !(i === 1 && /STAGE 1/.test(t))) problems.push(`slide ${i}: framework/section word in ${nm}: "${t.match(FW)[0]}"`); });
+  // 'Academic Section' is the name of an IITH office (slide 56), not a deck section
+  texts.forEach(([nm, t]) => { if (FW.test(t.replace(/academic section/gi, '')) && !(i === 1 && /STAGE 1/.test(t))) problems.push(`slide ${i}: framework/section word in ${nm}: "${t.match(FW)[0]}"`); });
   // statistics: one slide each (core unit numbers excepted)
   const nums = new Set((all.match(/[₹¥~−]?\d[\d,.]*(\s?(%|×|Cr|crore|bn|M|lakh|\+))?/g) || []).map((n) => n.trim()));
   nums.forEach((n) => {

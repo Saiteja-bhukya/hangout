@@ -97,7 +97,7 @@ CLIPS.plan = {
     <div class="abs cap" style="left:20px;top:110px">You set</div>
     <div class="abs row" style="left:16px;top:130px;gap:6px;transform-origin:left;transform:scale(.97)">
       <span class="chip cy pin0">${icon('clock-3', 15, '#0079AD', 2.2)}3 hours</span>
-      <span class="chip cy pin1">${icon('wallet', 15, '#0079AD', 2.2)}₹800 / person</span>
+      <span class="chip cy pin1">${icon('indian-rupee', 15, '#0079AD', 2.2)}₹800 / person</span>
       <span class="chip cy pin2">${icon('map-pin', 15, '#0079AD', 2.2)}Kondapur</span>
     </div>
     <div id="finding" class="abs" style="left:20px;right:20px;top:184px"><div class="t13" style="font-weight:600">Finding plans that fit…</div><div style="margin-top:10px;height:6px;border-radius:3px;background:#EEF3F7;overflow:hidden"><div id="fbar" style="height:100%;width:0;background:linear-gradient(90deg,#22CBF2,#0096D6);border-radius:3px"></div></div></div>
@@ -233,24 +233,12 @@ CLIPS.poll = {
 CLIPS.rewards = {
   w: 390, h: 844, dur: 6600,
   build(root) {
-    const R = rng(7), N = 25, cell = 7;
-    let qr = '';
-    const finder = (x, y) => `<rect x="${x}" y="${y}" width="${cell * 7}" height="${cell * 7}" rx="6" fill="${INK}"/><rect x="${x + cell}" y="${y + cell}" width="${cell * 5}" height="${cell * 5}" rx="3" fill="#fff"/><rect x="${x + cell * 2}" y="${y + cell * 2}" width="${cell * 3}" height="${cell * 3}" rx="2" fill="${INK}"/>`;
-    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
-      const inF = (r < 8 && c < 8) || (r < 8 && c > N - 9) || (r > N - 9 && c < 8);
-      if (!inF && R() > 0.52) qr += `<rect x="${c * cell}" y="${r * cell}" width="${cell - 0.6}" height="${cell - 0.6}" rx="1.4" fill="${INK}"/>`;
-    }
-    qr += finder(0, 0) + finder((N - 7) * cell, 0) + finder(0, (N - 7) * cell);
-    const conf = [];
-    const cr = rng(42);
-    for (let i = 0; i < 46; i++) conf.push({ a: cr() * Math.PI * 2, v: 160 + cr() * 220, s: 5 + cr() * 6, rot: cr() * 720 - 360, c: ['#00B4E6', '#0089C2', '#7FDBF5', '#0B1A2B', '#BDEBF8', '#0B5FA5'][i % 6], sh: i % 3 });
-    this.conf = conf;
+    const N = 25, cell = 7; // layout of the pass area (the reference QR code is replaced by a ticket mark)
     root.innerHTML = `${statusBar()}${topBar('Your visit', ['ellipsis'])}
     <div id="ticket" class="card" style="left:16px;right:16px;top:110px;height:330px;overflow:hidden">
       <div id="thead" class="abs" style="left:0;right:0;top:0;height:64px;background:#F4F8FB;padding:14px 18px">
         <div class="t15" id="tname">Pitstop Go-Karting Arena</div><div class="t12" style="margin-top:3px">Sat, 3:30 PM · 4 guests · Pass 1 of 1</div></div>
-      <div id="qr" class="abs" style="left:${(358 - N * cell) / 2}px;top:84px;width:${N * cell}px;height:${N * cell}px"><svg width="${N * cell}" height="${N * cell}">${qr}</svg>
-        <div id="scan" class="abs" style="left:-10px;right:-10px;height:3px;border-radius:2px;background:#00B4E6;box-shadow:0 0 14px 3px rgba(0,180,230,.55)"></div></div>
+      <div id="qr" class="abs" style="left:${(358 - 150) / 2}px;top:${84 + (N * cell - 150) / 2}px;width:150px;height:150px;border-radius:32px;background:#E6F8FD;display:flex;align-items:center;justify-content:center">${icon('ticket', 76, '#0089C2', 2)}</div>
       <div id="okc" class="abs" style="left:${358 / 2 - 62}px;top:${84 + (N * cell) / 2 - 62}px;width:124px;height:124px;border-radius:50%;background:linear-gradient(135deg,#00C6F2,#0094D4);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(0,150,210,.35)">${icon('check', 64, '#fff', 3)}</div>
       <div id="tst" class="abs" style="left:0;right:0;top:282px;text-align:center;font-size:13px;font-weight:600;color:#5D6E81">Show this at the entry desk</div>
       <div id="tok" class="abs" style="left:0;right:0;top:276px;text-align:center"><div style="font-size:19px;font-weight:700;letter-spacing:-.02em">You’re checked in</div></div>
@@ -269,14 +257,10 @@ CLIPS.rewards = {
         <div class="abs" style="left:24px;top:24px">${icon('flag', 36, '#fff', 2.2)}</div></div>
       <div class="abs" style="left:118px;top:26px"><div class="cap cy">Badge unlocked</div><div style="font-size:19px;font-weight:700;letter-spacing:-.02em;margin-top:4px">First Lap</div><div class="t12" style="margin-top:4px">Your first go-karting visit</div></div>
     </div>
-    <div id="confetti" class="abs" style="left:60px;top:658px;width:0;height:0;z-index:80">${conf.map((c, i) => `<i class="cf" style="position:absolute;display:block;width:${c.s}px;height:${c.sh === 2 ? c.s : c.s * 0.45}px;border-radius:${c.sh === 1 ? '50%' : '1.5px'};background:${c.c}"></i>`).join('')}</div>
     <div class="abs row" style="left:16px;right:16px;bottom:30px;gap:8px">${['Missions', 'Badges', 'Referrals', 'Leaderboard'].map((x, i) => `<span class="chip ${i === 1 ? 'cy' : ''}" style="height:32px;font-size:12.5px;padding:0 11px">${x}</span>`).join('')}</div>
     <div class="home-ind" style="bottom:6px;height:4px;width:110px"></div>`;
   },
   seek(t) {
-    const sc = seg(t, 200, 1300);
-    const y = (Math.sin(sc * Math.PI * 2 - Math.PI / 2) * 0.5 + 0.5) * 172;
-    st($('scan'), { top: y + 'px', opacity: String(sc > 0 && sc < 1 ? 1 : 0) });
     const ok = seg(t, 1300, 1900);
     st($('qr'), { opacity: String(1 - seg(t, 1300, 1550)), filter: `blur(${seg(t, 1300, 1550) * 6}px)`, transform: `scale(${1 - 0.15 * seg(t, 1300, 1550)})` });
     st($('okc'), { opacity: String(clamp(ok * 3)), transform: `scale(${ok <= 0 ? 0 : Ez.spring(ok, 6, 11)})` });
@@ -293,14 +277,6 @@ CLIPS.rewards = {
     const b = seg(t, 3500, 4400);
     enter($('badge'), t, 3400, 500, { dy: 20 });
     st($('medal'), { transform: `perspective(400px) rotateY(${(1 - Ez.out4(b)) * 540}deg) scale(${b <= 0 ? 0.4 : lerp(0.4, 1, Ez.back(clamp(b * 1.4), 1.6))})` });
-    const c = seg(t, 3900, 6000);
-    const ce = $$('#confetti .cf');
-    this.conf.forEach((k, i) => {
-      const tt = c * 2.1;
-      const x = Math.cos(k.a) * k.v * Ez.out3(clamp(c * 1.6)) * 0.9;
-      const yv = -Math.abs(Math.sin(k.a)) * k.v * 0.95 * Ez.out3(clamp(c * 1.6)) + 260 * tt * tt * 0.5;
-      st(ce[i], { transform: `translate(${x}px,${yv}px) rotate(${k.rot * c}deg)`, opacity: String(c <= 0 ? 0 : 1 - seg(c, 0.55, 1)) });
-    });
   },
 };
 
@@ -349,7 +325,7 @@ CLIPS.partner = {
         <div style="font-size:13px;font-weight:700;width:58px">${tm}</div><div style="flex:1"><div style="font-size:14px;font-weight:600">${n}</div><div class="t12" style="margin-top:1px">${m}</div></div>${nw ? `<span class="live" style="height:22px">NEW</span>` : icon('chevron-right', 18, '#9AA8B7', 2)}</div>`).join('')}
       </div>
     </div>
-    ${tabbar('Home', [['layout-dashboard', 'Home'], ['calendar-days', 'Bookings'], ['scan-line', 'Scan'], ['megaphone', 'Promos'], ['wallet', 'Payouts']])}`;
+    ${tabbar('Home', [['layout-dashboard', 'Home'], ['calendar-days', 'Bookings'], ['scan-line', 'Scan'], ['megaphone', 'Promos'], ['banknote', 'Payouts']])}`;
     this.L = $('wline').getTotalLength();
   },
   seek(t) {

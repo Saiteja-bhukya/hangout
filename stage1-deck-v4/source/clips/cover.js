@@ -102,3 +102,25 @@ CLIPS.coverloop = Object.assign({}, CLIPS.cover, {
   dur: 6000,
   seek(t) { CLIPS.cover.seek.call(this, 6000 + t); },
 });
+
+// Closing slide: the cover's finished scene, held still. The dotted lines to the friends turn into solid accent
+// lines one by one, then the pin pulses once (with one ripple) and the scene holds. Nothing loops.
+CLIPS.closing = Object.assign({}, CLIPS.cover, {
+  dur: 4200,
+  seek(t) {
+    CLIPS.cover.seek.call(this, 6000);
+    const { tip } = this;
+    [0, 1, 2].forEach((k) => st($('rp' + k), { opacity: '0' }));
+    this.fr.forEach((f, i) => {
+      const p = Ez.inOut(seg(t, 500 + i * 360, 900 + i * 360));
+      const ln = $('cn' + i);
+      ln.setAttribute('stroke-dasharray', p >= 1 ? 'none' : `${lerp(2, 300, p).toFixed(2)} ${lerp(9, 0, p).toFixed(2)}`);
+      ln.setAttribute('stroke-opacity', String(lerp(0.38, 1, p)));
+      ln.setAttribute('stroke-width', String(lerp(2.5, 4, p)));
+    });
+    const q = seg(t, 2700, 3500), s = 1 + 0.09 * Math.sin(Math.PI * q);
+    st($('pin'), { transform: `translate(${tip.x}px,${tip.y}px) scale(${s}) translate(${-tip.x}px,${-tip.y}px)`, opacity: '1' });
+    const ph = seg(t, 2700, 3900), r = 20 + ph * 300;
+    st($('rp0'), { rx: String(r), ry: String(r * 0.36), opacity: String(ph <= 0 || ph >= 1 ? 0 : 0.55 * (1 - ph)) });
+  },
+});
