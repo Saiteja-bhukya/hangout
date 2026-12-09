@@ -217,6 +217,12 @@
           st.sx *= s; st.sy *= s;
           break;
         }
+        case 'flip': {
+          if (p < 0) { st.vis = false; break; }
+          st.sx *= accDec(p, 0, 1);
+          st.op *= clamp((t - f.delay) / (d * 0.4));
+          break;
+        }
         case 'pop': {
           if (p < 0) { st.vis = false; break; }
           const s = p < 0.65 ? lerp(0, 1.1, p / 0.65) : lerp(1.1, 1, (p - 0.65) / 0.35);
@@ -242,7 +248,7 @@
           st.ty += (f.dy || 0) * (1 - accDec(p, 0.08, 0.92));
           break;
         }
-        case 'spin': if (t > f.delay) st.rot += (((t - f.delay) / d) * 360 * (f.reverse ? -1 : 1)) % 360; break;
+        case 'spin': if (t > f.delay && !(f.n && t >= f.delay + d * f.n)) st.rot += (((t - f.delay) / d) * 360 * (f.reverse ? -1 : 1)) % 360; break;
         case 'shake': {
           if (p >= 0 && p < 1) st.tx += 0.0035 * 1920 * Math.sin(p * Math.PI * 6) * (1 - p);
           break;

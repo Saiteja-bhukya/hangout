@@ -12,7 +12,9 @@ const PHONE_SLIDES = new Set([2, 50, 51]);
 console.log('HEADLINES');
 sc.slides.forEach((s, k) => {
   const i = k + first, t = s.els.find((e) => e.name === 'title');
-  console.log(`  ${String(i).padStart(2)}. ${t ? txt(t).replace(/\n/g, ' ') : '(cover) ' + txt(s.els.find((e) => e.name === 'tagline') || {})}`);
+  const ph = s.els.filter((e) => /^title_p\d+$/.test(e.name)).sort((a, b) => a.y - b.y || a.x - b.x);
+  const h = t ? txt(t).replace(/\n/g, ' ') : ph.length ? ph.map(txt).join(' ').replace(/\s+/g, ' ') : '(cover) ' + txt(s.els.find((e) => e.name === 'tagline') || {});
+  console.log(`  ${String(i).padStart(2)}. ${h}`);
 });
 console.log('EYEBROWS');
 sc.slides.forEach((s, k) => { const e = s.els.find((x) => x.name === 'eyebrow'); console.log(`  ${String(k + first).padStart(2)}. ${e ? txt(e) : '-'}`); });
@@ -40,7 +42,7 @@ sc.slides.forEach((s, k) => {
   });
   // density: words per text line
   texts.forEach(([nm, t]) => {
-    if (nm === 'title' || /^(by|guides)$/.test(nm)) return;
+    if (nm === 'title' || /^title_p\d+$/.test(nm) || /^(by|guides)$/.test(nm)) return;
     t.split('\n').forEach((ln) => { const w = ln.trim().split(/\s+/).filter(Boolean).length; if (w > 14) problems.push(`slide ${i}: ${nm} has ${w} words: "${ln.trim()}"`); });
   });
   // hard rules (slides and notes)
@@ -52,7 +54,7 @@ sc.slides.forEach((s, k) => {
   const phones = s.els.filter((e) => /_body$/.test(e.name)).length;
   if (phones && !PHONE_SLIDES.has(i)) problems.push(`slide ${i}: phone mockup on a slide other than 2, 50, 51`);
   if (phones && !texts.some(([, t]) => t === 'Illustrative app design · sample data')) problems.push(`slide ${i}: phone without its caption`);
-  if (s.els.some((e) => /^qr_/.test(e.name) || e.icon === 'qr-code' && e.s > 60)) problems.push(`slide ${i}: QR code`);
+  if (s.els.some((e) => /^qr_/.test(e.name) || e.icon === 'qr-code')) problems.push(`slide ${i}: QR code`);
   // research counts
   const rc = (all.match(/\b(\d+)\s*(responses|valid responses|interviews|data points)/gi) || []);
   rc.forEach((m) => { const n = Number(m.match(/\d+/)[0]); if (![56, 217, 33, 51, 357].includes(n)) problems.push(`slide ${i}: research count ${m}`); });

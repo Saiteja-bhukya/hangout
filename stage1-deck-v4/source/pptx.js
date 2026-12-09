@@ -315,6 +315,10 @@ function timingXml(effects, shapes, slideNo) {
         kids = setVis() + fade(Math.round(d * 0.7)) + anim('ppt_w', [[0, `#ppt_w*${f0}`], [100000, '#ppt_w']], d, ' decel="100000"') + anim('ppt_h', [[0, `#ppt_h*${f0}`], [100000, '#ppt_h']], d, ' decel="100000"');
         break;
       }
+      case 'flip': // card flip: stretches open across from its centre line
+        preset = 'presetID="17" presetClass="entr" presetSubtype="10"';
+        kids = setVis() + fade(Math.round(d * 0.4)) + anim('ppt_w', [[0, 0], [100000, '#ppt_w']], d, ' decel="100000"') + anim('ppt_h', [[0, '#ppt_h'], [100000, '#ppt_h']], d);
+        break;
       case 'pop':
         preset = 'presetID="53" presetClass="entr" presetSubtype="16"';
         kids = setVis() + anim('ppt_w', [[0, 0], [65000, '#ppt_w*1.1'], [100000, '#ppt_w']], d) + anim('ppt_h', [[0, 0], [65000, '#ppt_h*1.1'], [100000, '#ppt_h']], d) + fade(Math.round(d * 0.5));
@@ -329,7 +333,7 @@ function timingXml(effects, shapes, slideNo) {
         kids = setVis() + anim('ppt_x', [[0, '#ppt_x'], [100000, '#ppt_x']], d) + anim('ppt_y', [[0, `#ppt_y+${dy.toFixed(6)}`], [100000, '#ppt_y']], d, ' accel="8000" decel="92000"');
         break;
       case 'spin':
-        preset = 'presetID="8" presetClass="emph" presetSubtype="0"'; extra = ' repeatCount="indefinite"';
+        preset = 'presetID="8" presetClass="emph" presetSubtype="0"'; extra = ` repeatCount="${e.n ? e.n * 1000 : 'indefinite'}"`;
         kids = `<p:animRot by="${e.reverse ? -21600000 : 21600000}"><p:cBhvr><p:cTn id="${nid()}" dur="${d}" fill="hold"/>${tgt}<p:attrNameLst><p:attrName>r</p:attrName></p:attrNameLst></p:cBhvr></p:animRot>`;
         break;
       case 'pulse':
