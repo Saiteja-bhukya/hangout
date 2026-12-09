@@ -6,6 +6,7 @@ This is the 58-slide Stage 1 presentation for 11 December 2026. It is v7 (in `..
 | --- | --- |
 | `hangout-stage1-v8-final.pptx` | **The final deck**, slides 1–58, with Morph transitions, timed entrance animations, counting numbers, the cover clip and the closing map clip. Every slide has speaker notes. |
 | `hangout-stage1-v8-final.pdf` | **The final PDF**: every slide in its final state at 4K, one slide per page (about 33 MB). It has no animation and no speaker notes. |
+| `hangout-stage1-v8-preview-1080p.mp4` | **The whole deck as a video**: slides 1–58 at 1080p, 30 fps, about 8 min 50 s (68 MB), with the same transitions, animations and clips as the PPTX. Each slide moves on by itself once its build ends; there is no sound. |
 | `fonts/` | Inter and Inter Display (SIL Open Font License, see `fonts/OFL.txt`). |
 | `source/` | The code that builds the deck and the stills, plus the supplied images in `source/assets/`. |
 
@@ -56,6 +57,12 @@ python3 mkpdf.py out/ends4k hangout-stage1-v8-final.pdf "HANGOUT · M.Tech Stage
 
 ```bash
 python3 sheet59.py out/ends4k out/all58.png
+```
+
+The video is rendered from the same scene file:
+
+```bash
+node player/render_preview.js out/scene.json out_clips hangout-stage1-v8-preview-1080p.mp4 --fps 30 --workers 4 --scale 1
 ```
 
 To rerun the untouched check, build v7 from `../stage1-deck-v7/source/`, copy its `out/scene.json` to `out/scene_v7.json`, then run `node untouched.js`.
