@@ -95,12 +95,46 @@ function phone(p, x, y, k, src, alt) {
 }
 
 // ---------- the page plan ----------
-// Information architecture: one page per IA page, or two (a, b) when appx/ia/layout.json says to split it.
-const iaLayout = fs.existsSync(path.join(IA, 'layout.json')) ? JSON.parse(fs.readFileSync(path.join(IA, 'layout.json'), 'utf8')) : null;
-const iaPages = CT.ia.map((d, i) => {
-  const parts = iaLayout ? iaLayout[i].parts : [{ src: null }];
-  return parts.map((pt, j) => ({ d, i, src: pt.src ? path.join(IA, pt.src) : null, sub: parts.length > 1 ? 'ab'[j] : '', note: pt.note }));
-});
+// Information architecture. HANGOUT_IA.pdf draws each tree as one row of stage columns, far too wide
+// and too tall for one slide, so each tree is split over two pages (first five stages, then the rest)
+// and laid out from rectangles of the original drawing: a stage's header box, then its task boxes.
+// A stage too tall for the page continues in a second column, under the same (widened) header box.
+// appx/ia_geom.py measured the boxes; on screen the pieces are PNG crops, in the PDF they are drawn
+// from the original vector page by appx/links.py.
+const GEO = JSON.parse(fs.readFileSync(path.join(IA, 'geom.json'), 'utf8'));
+const IAK = { pitch: 236, gap: 13, ht: 250, hb: 292, fb: 305, accGap: 26, cap: 11 };
+const SPLIT = [[[0, 5], [5, 10]], [[0, 5], [5, 11]]];
+const iaPages = CT.ia.map((d, i) => SPLIT[i].map((rng, j) => ({ d, i, rng, sub: 'ab'[j], acc: j === SPLIT[i].length - 1, g: GEO[`p${d.page}`] })));
+// contiguous groups of boxes with the shortest tallest group
+function splitBoxes(b, n) {
+  const m = b.length, h = (i, j) => b[j - 1][1] - b[i][0];
+  n = Math.min(n, m);
+  const best = [...Array(n + 1)].map(() => Array(m + 1).fill(Infinity)), cut = [...Array(n + 1)].map(() => Array(m + 1).fill(0));
+  best[0][0] = 0;
+  for (let k = 1; k <= n; k++) for (let j = k; j <= m; j++) for (let i = k - 1; i < j; i++) {
+    const v = Math.max(best[k - 1][i], h(i, j));
+    if (v < best[k][j]) { best[k][j] = v; cut[k][j] = i; }
+  }
+  const groups = []; let j = m;
+  for (let k = n; k >= 1; k--) { const i = cut[k][j]; groups.unshift(b.slice(i, j)); j = i; }
+  return { groups, h: best[n][m] };
+}
+// every way of splitting the page's stages, with the scale at which it fills the box W x H
+function iaOptions(pg, W, H) {
+  const cols = pg.g.cols.slice(pg.rng[0], pg.rng[1]);
+  const acc = pg.acc ? pg.g.account : null;
+  const T = new Set();
+  cols.forEach((c) => { for (let n = 1; n <= 5; n++) T.add(splitBoxes(c.boxes, n).h); });
+  const opts = [];
+  for (const t of [...T].sort((a, b) => a - b)) {
+    const ns = cols.map((c) => { let n = 1; while (splitBoxes(c.boxes, n).h > t + 1e-6 && n < c.boxes.length) n++; return n; });
+    const N = ns.reduce((a, n) => a + n, 0), stackH = Math.max(...cols.map((c, i) => splitBoxes(c.boxes, ns[i]).h));
+    const w = Math.max(N * IAK.pitch - IAK.gap, acc ? acc[2] - acc[0] + 1 : 0);
+    const h = IAK.fb - IAK.ht + stackH + 1 + (acc ? IAK.accGap + acc[3] - acc[1] + 1 : 0);
+    opts.push({ ns, N, w, h, stackH, s: Math.min(W / w, H / h) });
+  }
+  return { cols, acc, opts };
+}
 // Sources: rows measured first so the table can be spread evenly over as few pages as fit
 const SRC = { x: 120, w: 1680, tx: 144, tw: 600, lx: 788, lw: 990, sz: 17, lh: 1.3, pad: 9, top: 356, bot: 1036 };
 const rows = CT.sources.map(([t, u]) => {
@@ -143,24 +177,79 @@ page('A1');
 }
 
 // ---------- A2, A3 · information architecture ----------
-iaPages.forEach((parts, i) => parts.forEach((pg) => {
-  page(`A${2 + i}${pg.sub}`);
+const iaPieces = [];
+function iaPiece(pg, name, src, x, y, w, h, alt) {
+  const png = path.join(IA, 'crops', `p${pg.d.page}_${src.map((v) => Math.round(v * 4)).join('_')}_${Math.round(w)}x${Math.round(h)}.png`);
+  iaPieces.push({ png, page: pg.d.page, src, w, h });
+  add({ k: 'pic', name, x, y, w, h, src: png, alt, vec: { page: pg.d.page, src } });
+}
+// the heading block (same on both pages of a tree); returns the top of the drawing area
+function iaHead(pg) {
   eyebrow('INFORMATION ARCHITECTURE');
-  let y = title(pg.d.heading);
-  const sl = wrapItems(pg.d.line.split(/ (?=→ )|(?<= ·) /), ' ', 21, 'body', 1680);
-  y = para('iline', sl, 122, y + 14, 1680, { sz: 21, c: C.body, lh: 1.4 }) + 30;
-  if (pg.note) y = para('inote', [pg.note], 122, y - 18, 1680, { sz: 17, c: C.mute, lh: 1.3 }) + 14;
-  const AX = 120, AW = 1680, AH = 1030 - y;
-  if (pg.src) {
-    const { w: iw, h: ih } = require('./imgsize')(pg.src);
-    let w = AW, h = (AW * ih) / iw;
-    if (h > AH) { h = AH; w = (AH * iw) / ih; }
-    add({ k: 'pic', name: 'iaimg', x: AX + (AW - w) / 2, y, w, h, src: pg.src, alt: `Information architecture, page ${pg.d.page} of HANGOUT_IA.pdf` });
-  } else {
-    add({ k: 'rect', name: 'iaph', x: AX, y, w: AW, h: AH, r: 28, fill: C.surf, line: { c: C.faint, w: 2, dash: 'dash' } });
-    add({ k: 'text', name: 'iapht', x: AX, y: y + AH / 2 - 20, w: AW, h: 40, t: `Page ${pg.d.page} of HANGOUT_IA.pdf goes here (file not received yet)`, f: 'semi', sz: 21, c: C.mute, align: 'c', va: 'm' });
+  const y = title(pg.d.heading);
+  if (pg.d.page === 1) {
+    // the journey line, with this page's stages in ink and the other page's in grey
+    const st = pg.d.line.split(' → '), names = pg.g.cols.map((_, i) => i);
+    const runs = st.map((t, i) => ({ t: (i ? ' → ' : '') + t, c: i >= pg.rng[0] && i < pg.rng[1] ? C.ink : C.mute, f: i >= pg.rng[0] && i < pg.rng[1] ? 'semi' : 'body' }));
+    const wd = runs.reduce((a, r) => a + tw(r.t, 21, r.f), 0);
+    if (wd > 1680) warn(`IA journey line too wide: ${Math.round(wd)}`);
+    add({ k: 'text', name: 'iline', x: 122, y: y + 14, w: 1700, h: 34, t: runs, f: 'body', sz: 21, lh: 1.4, nowrap: true, c: C.body });
+    return y + 14 + 21 * 1.4 + 30;
   }
-}));
+  const sl = wrapItems(pg.d.line.split(/ (?=→ )|(?<= ·) /), ' ', 21, 'body', 1680);
+  return para('iline', sl, 122, y + 14, 1680, { sz: 21, c: C.body, lh: 1.4 }) + 30;
+}
+const IAX = 120, IAW = 1680, IABOT = 1040;
+iaPages.forEach((parts) => {
+  // measure the heading once (both pages share it), then pick one scale for both pages of the tree:
+  // the largest at which each page fits, using the fewest continued columns at that scale
+  const probe = L.deck.slides.length;
+  page('probe'); const top = iaHead(parts[0]); L.deck.slides.pop(); PAGE--;
+  const H = IABOT - top;
+  const all = parts.map((pg) => iaOptions(pg, IAW, H));
+  const s = Math.min(...all.map((a) => Math.max(...a.opts.map((o) => o.s))));
+  parts.forEach((pg, pi) => {
+    const { cols, acc, opts } = all[pi];
+    const fit = opts.filter((o) => o.s >= s - 1e-9).sort((a, b) => a.N - b.N || b.s - a.s)[0];
+    page(`A${2 + pg.i}${pg.sub}`);
+    const y0 = iaHead(pg);
+    if (Math.abs(y0 - top) > 0.01) warn('IA heading height differs between pages');
+    // spare width goes between stages (a little), never between a stage's own columns
+    const used = (fit.N * IAK.pitch - IAK.gap) * s, extra = cols.length > 1 ? Math.min(28, (IAW - used) / (cols.length - 1)) : 0;
+    L.S.iaScale = s; L.S.iaStacks = fit.ns.join('+');
+    let x = IAX;
+    cols.forEach((c, ci) => {
+      const { groups } = splitBoxes(c.boxes, fit.ns[ci]);
+      const cx0 = c.hdr[0] - 0.5, cx1 = c.hdr[2] + 0.5, cw = cx1 - cx0, n = groups.length;
+      const spanW = n * IAK.pitch - IAK.gap, hy = y0, hh = (IAK.hb - IAK.ht) * s;
+      const alt = `Information architecture, ${pg.d.page === 1 ? 'customer app' : 'admin console'}`;
+      if (n === 1) iaPiece(pg, `ia_h${ci}`, [cx0, IAK.ht, cx1, IAK.hb], x, hy, cw * s, hh, alt);
+      else {
+        // widen the header box: a plain strip of its border stretched across, then its left part as drawn
+        // and its right end on top (the strip runs 1 px under both, so no seam shows where they meet)
+        iaPiece(pg, `ia_h${ci}b`, [cx1 - IAK.cap - 4, IAK.ht, cx1 - IAK.cap, IAK.hb], x + (cw - IAK.cap) * s - 1, hy, (spanW - cw) * s + 2, hh, alt);
+        iaPiece(pg, `ia_h${ci}a`, [cx0, IAK.ht, cx1 - IAK.cap, IAK.hb], x, hy, (cw - IAK.cap) * s, hh, alt);
+        iaPiece(pg, `ia_h${ci}c`, [cx1 - IAK.cap, IAK.ht, cx1, IAK.hb], x + (spanW - IAK.cap) * s, hy, IAK.cap * s, hh, alt);
+      }
+      groups.forEach((g, gi) => {
+        const gx = x + gi * IAK.pitch * s, gt = g[0][0], gb = g[g.length - 1][1] + 1;
+        // pieces that meet overlap by a sliver of identical drawing (white and the grey connector line)
+        const ct = IAK.hb - 0.5;
+        if (gi === 0) iaPiece(pg, `ia_c${ci}`, [cx0, ct, cx1, gb], gx, y0 + (ct - IAK.ht) * s, cw * s, (gb - ct) * s, alt);
+        else {
+          // the stage's connector line down from the header, then the continued boxes
+          iaPiece(pg, `ia_c${ci}_${gi}l`, [cx0, ct, cx1, IAK.fb - 0.5], gx, y0 + (ct - IAK.ht) * s, cw * s, (IAK.fb - 0.5 - ct) * s, alt);
+          iaPiece(pg, `ia_c${ci}_${gi}`, [cx0, gt - 1, cx1, gb], gx, y0 + (IAK.fb - 1 - IAK.ht) * s, cw * s, (gb - gt + 1) * s, alt);
+        }
+      });
+      x += n * IAK.pitch * s + extra;
+    });
+    if (acc) {
+      const a = [acc[0] - 0.5, acc[1] - 0.5, acc[2] + 0.5, acc[3] + 0.5];
+      iaPiece(pg, 'ia_acc', a, IAX, y0 + (IAK.fb - IAK.ht + fit.stackH + 1 + IAK.accGap) * s, (a[2] - a[0]) * s, (a[3] - a[1]) * s, 'Account and help, at every stage');
+    }
+  });
+});
 
 // ---------- A4, A5 · wireframes ----------
 CT.wireframes.forEach((d, i) => {
@@ -244,8 +333,10 @@ SRC.pages.forEach((rs, pi) => {
 });
 
 // ---------- write ----------
+fs.writeFileSync(path.join(IA, 'pieces.json'), JSON.stringify(iaPieces));
+require('child_process').execFileSync('python3', ['-I', path.join(__dirname, 'ia_crops.py'), path.join(IA, 'pieces.json')], { stdio: 'inherit' });
 if (L.warn.length) { console.log('WARNINGS'); L.warn.forEach((w) => console.log('  ' + w)); }
 fs.mkdirSync(OUT, { recursive: true });
 const scene = L.deck.slides.map((s) => ({ els: s.els, fx: s.fx, transition: s.transition, hold: s.hold, bg: s.bg, notes: '', label: s.label, links: s.links || [] }));
 fs.writeFileSync(path.join(OUT, 'scene.json'), JSON.stringify({ W: 1920, H: 1080, C: L.C, slides: scene }, (k, v) => (k === 'buf' ? undefined : v)));
-console.log('pages', scene.length, scene.map((s) => s.label).join(' '), '| sources per page', SRC.pages.map((p) => p.length).join('/'), '| question sizes', L.deck.slides.filter((s) => s.qsize).map((s) => s.qsize).join('/'));
+console.log('pages', scene.length, scene.map((s) => s.label).join(' '), '| sources per page', SRC.pages.map((p) => p.length).join('/'), '| question sizes', L.deck.slides.filter((s) => s.qsize).map((s) => s.qsize).join('/'), '| IA', L.deck.slides.filter((s) => s.iaScale).map((s) => `${s.label} ${s.iaScale.toFixed(3)} ${s.iaStacks}`).join(', '));

@@ -8,6 +8,8 @@ const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const [sceneFile, out, docTitle] = process.argv.slice(2);
 const scene = JSON.parse(fs.readFileSync(sceneFile, 'utf8'));
+// IA pieces are drawn into the PDF from the original vector file by appx/links.py, not printed as PNGs
+scene.slides.forEach((s) => { s.els = s.els.filter((e) => !e.vec); });
 const clipsDir = path.join(__dirname, '..', 'out_clips');
 const clipMeta = JSON.parse(fs.readFileSync(path.join(clipsDir, 'clips.json'), 'utf8'));
 const ICON_DIR = path.join(path.dirname(require.resolve('lucide-static/package.json')), 'icons');
