@@ -18,7 +18,7 @@
 | A6 | Survey 1 questions (24) |
 | A7 | Survey 2 questions (10, with their answer options) |
 | A8 | Venue interview questions (12) |
-| A9–A12 | Sources: 54 titles and links, every link shown in full and clickable |
+| A9–A10 | Sources: 27 titles and links (13 on A9, 14 on A10), every link shown in full and clickable |
 
 ## How the pages are made
 
@@ -53,9 +53,9 @@
   - Customer app: 110 task boxes across the 10 stages (8, 15, 12, 11, 18, 11, 8, 5, 11, 11) and 8 "Account & help" items.
   - Admin console: 171 task boxes across the 11 stages (14, 17, 12, 15, 31, 14, 18, 11, 10, 10, 19) and 6 "Account & help" items.
 - **IA text:** each of the 318 IA text lines (headers, tasks and "Account & help" items) is drawn exactly once (`source/ia_check.py`).
-- **Links:** all 54 source links are present, in the list's order, each over its URL.
+- **Links:** all 27 source links are present, in the list's order, each over its URL.
 - **Pages:** each PDF page matches its preview render in three PDF engines: Poppler, MuPDF and pdf.js (used by many browser and in-app viewers).
-- **File:** no syntax problems (qpdf check), 14 pages of 960 × 540 pt, title and author set.
+- **File:** no syntax problems (qpdf check), 12 pages of 960 × 540 pt, title and author set.
 - **Survey 1:** the count (56 responses) matches the deck (slides 8, 9 and 28).
 - **Wording:** the IA uses the working name "Coins" in a few tasks, as the wireframes do. The note on A5 explains it.
 
