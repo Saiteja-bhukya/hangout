@@ -6,7 +6,6 @@ This is the 56-slide Stage 1 presentation for 11 December 2026. It is v9 (in `..
 | --- | --- |
 | `hangout-stage1-v10-final.pptx` | **The final deck**, slides 1–56, with Morph transitions, timed entrance animations, counting numbers, the cover clip and the closing map clip. Every slide has speaker notes. |
 | `hangout-stage1-v10-final.pdf` | **The final PDF**: every slide in its final state at 4K, one slide per page. It has no animation and no speaker notes. |
-| `hangout-stage1-v10-preview-1080p.mp4` | **The whole deck as a video**: slides 1–56 at 1080p and 30 fps, with the same transitions, animations and clips as the PPTX. Each slide moves on by itself once its build ends. There is no sound. |
 | `fonts/` | Inter and Inter Display (SIL Open Font License, see `fonts/OFL.txt`). |
 | `source/` | The code that builds the deck and the stills, plus the supplied images in `source/assets/`. |
 
