@@ -1,0 +1,25 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;color:#0B1A2B;font-feature-settings:'cv11','ss01','tnum'}
+#root{position:relative;overflow:hidden;background:#fff}
+.abs{position:absolute}
+.sb{position:absolute;top:0;left:0;right:0;height:50px;display:flex;align-items:center;justify-content:space-between;padding:4px 26px 0 36px;font-weight:600;font-size:16px;letter-spacing:-.01em;z-index:60}
+.sb .r{display:flex;gap:6px;align-items:center}
+.card{position:absolute;background:#fff;border-radius:20px;border:1px solid #EDF1F5;box-shadow:0 1px 1px rgba(11,26,43,.03),0 10px 28px rgba(11,26,43,.06)}
+.cap{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#8494A7}
+.cap.cy{color:#0089C2}
+.t17{font-size:17px;font-weight:650;letter-spacing:-.015em}
+.t15{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.t13{font-size:13px;color:#5D6E81}
+.t12{font-size:12px;color:#8494A7}
+.row{display:flex;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;font-size:13.5px;font-weight:600;background:#fff;border:1.5px solid #E2E9EF;color:#0B1A2B;white-space:nowrap}
+.chip.cy{border-color:#00B4E6;background:#E9F9FE;color:#0079AD}
+.btn{position:absolute;display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:16px;background:linear-gradient(135deg,#00C2EE,#0094D4);color:#fff;font-weight:650;font-size:16px;letter-spacing:-.01em;box-shadow:0 10px 22px rgba(0,150,210,.28)}
+.av{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;color:#fff;border:2.5px solid #fff}
+.live{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;background:#E6F8FD;color:#0089C2;font-size:11px;font-weight:800;letter-spacing:.08em}
+.live i{position:relative;width:7px;height:7px;border-radius:50%;background:#00B4E6;display:block}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(255,255,255,.96);border-top:1px solid #EDF1F5;display:flex;justify-content:space-around;padding:10px 8px 0}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:#9AA8B7;width:64px}
+.tab.on{color:#0089C2}
+.home-ind{position:absolute;left:50%;bottom:8px;width:134px;height:5px;border-radius:3px;background:#0B1A2B;transform:translateX(-50%)}
