@@ -41,6 +41,9 @@
 
 - **PDF.**
   - `source/render_pdf.js` draws each page with the deck's player in its final state and prints it with Chromium. Text stays as text: sharp at any zoom, searchable and copyable.
+  - **Fonts.** The PDF embeds the deck's Inter fonts as standard TrueType fonts. Chromium would embed the deck's OpenType (CFF) files as Type 3 fonts with an upside-down font box, which some PDF viewers clip or drop. So `source/otf2ttf.py` converts them to TrueType first: same glyphs, widths, kerning and features, so the layout is unchanged.
+  - **Shadows.** The phones' shadow is a picture with transparency (`source/shadow.py`), drawn to match the deck's card shadow. A printed CSS shadow looked much darker in some viewers.
+  - **IA text layer.** The search text for the IA is invisible text, so no viewer can draw it on top of the drawing.
   - `source/links.py` scales the pages to 960 × 540 pt, draws the IA pieces, adds a link over every source URL, and sets the title and author.
 
 ## Checks
@@ -51,15 +54,20 @@
   - Admin console: 171 task boxes across the 11 stages (14, 17, 12, 15, 31, 14, 18, 11, 10, 10, 19) and 6 "Account & help" items.
 - **IA text:** each of the 318 IA text lines (headers, tasks and "Account & help" items) is drawn exactly once (`source/ia_check.py`).
 - **Links:** all 54 source links are present, in the list's order, each over its URL.
-- **Pages:** each PDF page matches its preview render.
+- **Pages:** each PDF page matches its preview render in three PDF engines: Poppler, MuPDF and pdf.js (used by many browser and in-app viewers).
+- **File:** no syntax problems (qpdf check), 14 pages of 960 × 540 pt, title and author set.
 - **Survey 1:** the count (56 responses) matches the deck (slides 8, 9 and 28).
 - **Wording:** the IA uses the working name "Coins" in a few tasks, as the wireframes do. The note on A5 explains it.
 
 ## Rebuilding
 
 1. Copy `source/` to `appx/` inside the deck's source folder (`../stage1-deck-v12/source/appx/`).
-2. Install the deck's dependencies as in `../stage1-deck-v9/README.md`.
+2. Install the deck's dependencies as in `../stage1-deck-v9/README.md`, plus `fonttools` for Python (`otf2ttf.py` needs it).
 3. From the deck's source folder, run the commands below. `ia_geom.py` measures the IA tree; `ia/geom.json` is already included, so it only needs re-running if `HANGOUT_IA.pdf` changes. It needs 288-dpi renders in `appx/iasrc/`, for example `pdftocairo -png -r 288 -gray -f 1 -l 1 -singlefile appx/ia/HANGOUT_IA.pdf appx/iasrc/p1_288`.
+
+```bash
+python3 -I appx/otf2ttf.py appx/fonts ../fonts/Inter-Regular.otf ../fonts/Inter-SemiBold.otf ../fonts/Inter-Bold.otf ../fonts/InterDisplay-Bold.otf
+```
 
 ```bash
 python3 -I appx/prep_wf.py path/to/Wireframes.pdf

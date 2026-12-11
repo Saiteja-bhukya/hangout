@@ -64,6 +64,10 @@ class IASource:
                     break
             # marked-content tags point into the source's structure tree; drop them
             ops = [(a, op) for a, op in ops if op not in (b'BDC', b'BMC', b'EMC')]
+            # the visible text is the drawing's outlines; this text layer is for search only, so set it
+            # invisible (render mode 3) in case a viewer draws its empty Type 3 glyphs with a stand-in font
+            i = next(j for j, (_, op) in enumerate(ops) if op == b'BT')
+            ops.insert(i + 1, ([NumberObject(3)], b'Tr'))
             self.texts.append((ops, apply(ctm, 0, 0)))
         # resources for the pieces: the drawing's groups and masks, the page's fonts and colour space
         res = DictionaryObject({

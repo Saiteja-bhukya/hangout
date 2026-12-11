@@ -22,7 +22,13 @@ const icons = {};
 for (const n of names) icons[n] = fs.readFileSync(path.join(ICON_DIR, n + '.svg'), 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/\s*class="[^"]*"/, '').trim();
 // same stage CSS as the deck preview; each page prints at its native 1920 × 1080 px and appx/links.py
 // then scales the PDF pages to 960 × 540 pt, the deck PDF's page size
-const css = `@page{size:1920px 1080px;margin:0}
+// print with TrueType copies of the deck's Inter fonts (appx/otf2ttf.py): Chromium embeds the CFF
+// originals as Type 3 fonts with an upside-down font box, which some PDF viewers clip or drop
+const FONTS = path.join(__dirname, 'fonts');
+const face = (fam, wt, file) => `@font-face{font-family:'${fam}';font-weight:${wt};font-style:normal;src:url('file://${path.join(FONTS, file)}') format('truetype')}`;
+const fontCSS = [face('Inter', 400, 'Inter-Regular.ttf'), face('Inter', 600, 'Inter-SemiBold.ttf'), face('Inter', 700, 'Inter-Bold.ttf'), face('Inter Display', 700, 'InterDisplay-Bold.ttf')].join('\n');
+const css = `${fontCSS}
+@page{size:1920px 1080px;margin:0}
 html,body{margin:0;padding:0;background:#fff}
 #stage,.stagec{position:relative;width:1920px;height:1080px;overflow:hidden;background:#fff;-webkit-font-smoothing:antialiased;font-feature-settings:'cv11','ss01'}
 .pg{position:relative;width:1920px;height:1080px;overflow:hidden;break-after:page}
@@ -46,7 +52,9 @@ const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>
   const pg = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   pg.on('pageerror', (e) => console.error('page error:', e.message));
   await pg.goto('file://' + htmlFile);
-  await pg.evaluate(() => document.fonts.ready);
+  await pg.evaluate(async () => { await Promise.all([['400', 'Inter'], ['600', 'Inter'], ['700', 'Inter'], ['700', 'Inter Display']].map(([w, f]) => document.fonts.load(`${w} 20px '${f}'`))); await document.fonts.ready; });
+  const loaded = await pg.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family} ${f.weight}`));
+  if (loaded.length < 4) throw new Error('TrueType fonts not loaded: ' + loaded.join(', '));
   const n = await pg.evaluate(() => {
     const P = window.PLAYER, S = window.SCENE, pages = document.getElementById('pages'), stage = document.getElementById('stage');
     for (let k = 0; k < P.TL.length; k++) {

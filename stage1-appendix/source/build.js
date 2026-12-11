@@ -87,8 +87,19 @@ function para(name, lines, x, y, w, o) {
 }
 const hair = (name, x, y, w) => add({ k: 'rect', name, x, y, w, h: 1.5, fill: C.line });
 // the deck's phone (slides 2, 48, 49), with a lighter shadow for a row of seven
+// the shadow is a picture (appx/shadow.py) rather than a CSS shadow, so it prints the same in every PDF viewer
+const SH = { blur: 48, dist: 12, a: 0.08, c: '0B1A2B' }; // the deck's 'card' shadow
+function shadowPic(name, x, y, w, h, r) {
+  const pad = 1.5 * SH.blur, f = path.join(OUT, 'shadows', `card_${Math.round(w * 10)}x${Math.round(h * 10)}_r${Math.round(r * 10)}.png`);
+  if (!fs.existsSync(f)) {
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    require('child_process').execFileSync('python3', ['-I', path.join(__dirname, 'shadow.py'), f, w, h, r, SH.blur, SH.a, SH.c].map(String), { stdio: 'ignore' });
+  }
+  add({ k: 'pic', name, x: x - pad, y: y - pad + SH.dist, w: w + 2 * pad, h: h + 2 * pad, src: f, alt: '' });
+}
 function phone(p, x, y, k, src, alt) {
-  add({ k: 'rect', name: p + '_body', x, y, w: 414 * k, h: 868 * k, r: 66 * k, fill: L.INKG, line: { c: '33465A', w: 1.5 }, sh: 'card' });
+  shadowPic(p + '_sh', x, y, 414 * k, 868 * k, 66 * k);
+  add({ k: 'rect', name: p + '_body', x, y, w: 414 * k, h: 868 * k, r: 66 * k, fill: L.INKG, line: { c: '33465A', w: 1.5 } });
   add({ k: 'rect', name: p + '_bg', x: x + 12 * k, y: y + 12 * k, w: 390 * k, h: 844 * k, r: 54 * k, fill: C.white });
   add({ k: 'pic', name: p + '_scr', x: x + 12 * k, y: y + 12 * k, w: 390 * k, h: 844 * k, r: 54 * k, src, alt });
   add({ k: 'rect', name: p + '_isl', x: x + ((414 - 118) / 2) * k, y: y + 24 * k, w: 118 * k, h: 34 * k, r: 17 * k, fill: '05080C' });
