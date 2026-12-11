@@ -655,7 +655,7 @@ module.exports = (L) => {
       ['Logo and name', 'Trademark, classes 9, 41 and 42', 'Word mark after search; ‘Adrenals’ after the naming test', 'By 24 December', 'f', 'To file'],
       ['Game-look app screens', 'Registered designs', 'Batch 1: 8 screens; Batch 2: about 6', '29 January and 5 March', 'f', 'To file before they are shown'],
       ['App code, icons and art', 'Copyright', '', 'February–April', 'f', 'As each is finished'],
-      ['Sensorless crowd and wait-time estimation', 'Provisional patent (optional)', '', 'February 2026', 'r', 'Under review'],
+      ['Sensorless crowd and wait-time estimation', 'Provisional patent (optional)', '', 'February 2027', 'r', 'Under review'],
       ['Pricing rules, crowd model and venue data', 'Trade secrets', '', 'Now', 'p', 'In place'],
     ];
     const RH = 86;
