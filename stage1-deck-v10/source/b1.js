@@ -34,9 +34,10 @@ module.exports = (L) => {
   text('sub', 'A gamified ecosystem for real-world entertainment', 126, 620, 780, 44, { sz: 28 });
   text('by', [{ t: 'PRESENTED BY\n', f: 'bold', sz: 17, ls: 0.14, c: C.mute }, { t: 'Sai Teja Bhukya\n', f: 'semi', sz: 24, c: C.ink }, { t: 'EM25MTECH11005\nM.Tech Techno-Entrepreneurship\nIIT Hyderabad', sz: 20, c: C.body }], 126, 728, 390, 200, { lh: 1.45 });
   text('guides', [{ t: 'GUIDES\n', f: 'bold', sz: 17, ls: 0.14, c: C.mute }, { t: 'Dr. Jayshree Patnaik\n', f: 'semi', sz: 24, c: C.ink }, { t: 'Thesis guide\n', sz: 20, c: C.body }, { t: 'Assistant Professor, Department of\nEntrepreneurship and Management\n', sz: 17, c: C.mute }, { t: 'Dr. Anusmita Das\n', f: 'semi', sz: 24, c: C.ink }, { t: 'Technical guide\n', sz: 20, c: C.body }, { t: 'Assistant Professor, Department of Design', sz: 17, c: C.mute }], 530, 728, 420, 240, { lh: 1.45 });
-  // IIT Hyderabad logo, as supplied (v10: no card, border or glow around it)
+  // IIT Hyderabad logo, as supplied (v10: no card, border or glow around it); its artwork starts 22 px into the image,
+  // so the image is shifted left to line the artwork up with the left edge of the "h" in the wordmark (x 122)
   // v6: 50% bigger (369 × 120, same proportions), same left edge; the card is raised 30 px so it stays clear of the eyebrow
-  add({ k: 'pic', name: 'iithlogo', x: 138, y: 110, w: 369, h: Math.round(369 * 128 / 393), src: require('path').join(__dirname, 'assets', 'iith-logo.png'), alt: 'Indian Institute of Technology Hyderabad logo' });
+  add({ k: 'pic', name: 'iithlogo', x: 122.5 - (22 * 369) / 393, y: 110, w: 369, h: Math.round(369 * 128 / 393), src: require('path').join(__dirname, 'assets', 'iith-logo.png'), alt: 'Indian Institute of Technology Hyderabad logo' });
   fx('vid_cover', 'play', 0);
   fx('iithlogo', 'fade', 250, 600);
   fx('eyebrow', 'fade', 250, 600);

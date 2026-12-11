@@ -16,11 +16,12 @@ Before opening the PPTX, install the fonts in `fonts/`, and use PowerPoint 2019,
 
 | Slide | Change |
 | --- | --- |
-| 1 Cover | The IIT Hyderabad logo is shown as supplied. The white card, the accent-blue border and the cyan glow around it are removed. The logo keeps its position, its size and its fade-in. |
+| 1 Cover | The IIT Hyderabad logo is shown as supplied. The white card, the accent-blue border and the cyan glow around it are removed. The logo now lines up with the wordmark: the left edge of its artwork sits on the same line as the left edge of the "h" in "hangout" (x 122). The image carries 22 px of white margin, so it is placed at x ≈ 102. It keeps its vertical position, its size and its fade-in. |
 
 ## Checks
 
-- `source/untouched.js` compares every v10 slide with v9. 55 slides are identical in elements, motion, background, transition and notes. On slide 1, only the logo's card is gone; every other element and effect is unchanged.
+- `source/untouched.js` compares every v10 slide with v9. 55 slides are identical in elements, motion, background, transition and notes. On slide 1, the logo's card is gone and the logo's x position changes; every other element, effect and the notes are unchanged.
+- Measured on the 4K still, the left edge of the logo artwork and the left edge of the "h" are within half a pixel of each other.
 - The PPTX passes the Office XML validator.
 
 ## Rebuilding from source
