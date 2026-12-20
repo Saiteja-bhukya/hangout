@@ -30,6 +30,7 @@ pres.layout = 'LAYOUT_WIDE'; // 13.333 x 7.5 in
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 pres.title = 'AI Image Analysis Software for Gene Therapy – Thesis Review 1';
 pres.subject = 'Market research';
+pres.author = '';
 const C = pres.SchemeColor;
 const S = pres.shapes;
 const GREEN_HEX = THEME.colors.accent1;

@@ -5,6 +5,12 @@
 - All text is editable, and every diagram is made of PowerPoint shapes.
 - Speaker notes on every slide give a short script for narration.
 
+`AI Image Analysis Software for Gene Therapy – Thesis Review 1.pdf` is the same deck as a 15-page PDF (960 × 540 pt).
+- It was exported with LibreOffice, with lossless images kept at full resolution.
+- Text is real text: sharp at any zoom, searchable and copyable. The five reference links are clickable.
+- The font is Liberation Sans, which has the same character widths as Arial, so every line breaks exactly as in the deck. Liberation Sans has no ₹ sign, so the ₹ on slide 8 is drawn with Inter Bold.
+- It was checked in two PDF engines: Poppler, and pdf.js (used by many browsers and phone viewers).
+
 ## Slide flow
 
 The PDF had its slides out of order: Competitive Landscape, Characteristics, Business Model and Thesis Professors came after "Thank you". The deck tells the story in this order:
